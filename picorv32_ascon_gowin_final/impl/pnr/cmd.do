@@ -1,0 +1,19 @@
+-d D:\DoAnTotNghiep\picorv32_ascon_gowin_final\picorv32_ascon_gowin_final\impl\gwsynthesis\picorv32_ascon_gowin_final.vg
+-p GW5A-25A-UBGA324-2
+-pn GW5A-LV25UG324C2/I1
+-cst D:\DoAnTotNghiep\picorv32_ascon_gowin_final\picorv32_ascon_gowin_final\acg525_board.cst
+-cfg D:\DoAnTotNghiep\picorv32_ascon_gowin_final\picorv32_ascon_gowin_final\impl\pnr\device.cfg
+-sdc D:\DoAnTotNghiep\picorv32_ascon_gowin_final\picorv32_ascon_gowin_final\soc_top_acg525.sdc
+-bit
+-tr
+-ph
+-timing
+-cst_error
+-convert_sdp32_36_to_sdp16_18
+-place_option 0
+-route_option 0
+-clock_route_order 0
+-correct_hold 1
+-route_maxfan 23
+-global_freq 100.000
+-enable_dsrm 0

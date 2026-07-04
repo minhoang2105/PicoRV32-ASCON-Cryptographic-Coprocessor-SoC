@@ -1,0 +1,2 @@
+open_project picorv32_ascon_gowin_final.gprj
+run all

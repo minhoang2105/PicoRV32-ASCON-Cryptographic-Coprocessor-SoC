@@ -1,0 +1,16 @@
+Fitter Status : Successful - Thu Jun 11 16:15:05 2026
+Quartus II 64-Bit Version : 13.0.1 Build 232 06/12/2013 SP 1 SJ Web Edition
+Revision Name : picorv32_ascon_de2
+Top-level Entity Name : soc_top_de2
+Family : Cyclone II
+Device : EP2C35F672C6
+Timing Models : Final
+Total logic elements : 10,182 / 33,216 ( 31 % )
+    Total combinational functions : 8,996 / 33,216 ( 27 % )
+    Dedicated logic registers : 4,582 / 33,216 ( 14 % )
+Total registers : 4582
+Total pins : 34 / 475 ( 7 % )
+Total virtual pins : 0
+Total memory bits : 133,120 / 483,840 ( 28 % )
+Embedded Multiplier 9-bit elements : 0 / 70 ( 0 % )
+Total PLLs : 0 / 4 ( 0 % )

@@ -1,0 +1,97 @@
+# ============================================================
+# picorv32_ascon_de2.qsf
+# Quartus II Settings File – PHIÊN BẢN ĐÃ FIX
+# Device: Altera DE2 – Cyclone II EP2C35F672C6
+# Top-Level Entity: soc_top_de2
+#
+# MỤC TIÊU:
+#   1. Compile thành công để lấy Resource Report
+#   2. Chạy RTL Simulation qua ModelSim link
+#
+# GHI CHÚ VỀ PIN:
+#   Pin assignments đã bị XÓA có chủ ý.
+#   Lý do: EP2C35F672C6 có nhiều pin bị reserved (GXBR, power, JTAG...)
+#   Việc assign sai pin gây lỗi Fitter ngay cả khi synthesis thành công.
+#   Cho mục đích lấy resource report + RTL simulation, pin cụ thể
+#   KHÔNG quan trọng – Quartus sẽ tự auto-assign.
+# ============================================================
+
+# ─── Device ────────────────────────────────────────────────────────────────────
+set_global_assignment -name FAMILY "Cyclone II"
+set_global_assignment -name DEVICE EP2C35F672C6
+set_global_assignment -name TOP_LEVEL_ENTITY soc_top_de2
+set_global_assignment -name ORIGINAL_QUARTUS_VERSION 13.0
+set_global_assignment -name PROJECT_CREATION_TIME_DATE 2026/06/11
+
+# ─── RTL Source Files ──────────────────────────────────────────────────────────
+# Tất cả file RTL – đường dẫn tương đối từ thư mục project
+
+# ASCON core (chứa ascon_round + ascon_core_full + ascon_top)
+set_global_assignment -name VERILOG_FILE ../ascon_top.v
+
+# ASCON MMIO wrapper
+set_global_assignment -name VERILOG_FILE ../ascon_mmio.v
+
+# Peripherals
+set_global_assignment -name VERILOG_FILE ../gpio_mmio.v
+set_global_assignment -name VERILOG_FILE ../real_uart_mmio.v
+
+# Memory
+set_global_assignment -name VERILOG_FILE ../soc_rom.v
+set_global_assignment -name VERILOG_FILE ../soc_ram.v
+
+# PicoRV32 CPU
+set_global_assignment -name VERILOG_FILE ../picorv32.v
+
+# SoC Top
+set_global_assignment -name VERILOG_FILE ../soc_top.v
+
+# DE2 Board Wrapper (Top-Level)
+set_global_assignment -name VERILOG_FILE soc_top_de2.v
+
+# ─── EDA Tool Settings → ModelSim (RTL Simulation) ────────────────────────────
+set_global_assignment -name EDA_SIMULATION_TOOL "ModelSim-Altera (Verilog)"
+set_global_assignment -name EDA_OUTPUT_DATA_FORMAT "VERILOG HDL" -section_id eda_simulation
+set_global_assignment -name EDA_GENERATE_FUNCTIONAL_NETLIST OFF -section_id eda_simulation
+set_global_assignment -name EDA_TIME_SCALE "1 ns" -section_id eda_simulation
+set_global_assignment -name EDA_TEST_BENCH_ENABLE_STATUS TEST_BENCH_MODE -section_id eda_simulation
+set_global_assignment -name EDA_NATIVELINK_SIMULATION_TEST_BENCH tb_soc_de2 -section_id eda_simulation
+
+# Testbench settings
+set_global_assignment -name EDA_TEST_BENCH_NAME tb_soc_de2 -section_id eda_simulation
+set_global_assignment -name EDA_DESIGN_INSTANCE_NAME u_dut -section_id tb_soc_de2
+set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME tb_soc_de2 -section_id tb_soc_de2
+set_global_assignment -name EDA_TEST_BENCH_FILE tb_soc_de2.v -section_id tb_soc_de2
+
+# ─── Timing / SDC ──────────────────────────────────────────────────────────────
+set_global_assignment -name SDC_FILE de2_board.sdc
+
+# ─── Compiler Settings ─────────────────────────────────────────────────────────
+set_global_assignment -name VERILOG_INPUT_VERSION VERILOG_2001
+set_global_assignment -name ENABLE_SIGNALTAP OFF
+set_global_assignment -name USE_SIGNALTAP_FILE OFF
+
+# Auto-assign pins (không cần manual assignment cho mục tiêu simulation)
+set_global_assignment -name RESERVE_ALL_UNUSED_PINS "AS INPUT TRI-STATED"
+set_global_assignment -name SMART_RECOMPILE ON
+
+# Suppress benign warnings từ PicoRV32 và DE2
+set_global_assignment -name MESSAGE_DISABLE 10036
+set_global_assignment -name MESSAGE_DISABLE 13410
+set_global_assignment -name MESSAGE_DISABLE 21074
+set_global_assignment -name MESSAGE_DISABLE 127007
+
+# ─── CLOCK pin – bắt buộc phải assign đúng ─────────────────────────────────────
+# PIN_N2 là clock input pin trên DE2 – đây là pin ĐẶC BIỆT, luôn hợp lệ
+set_location_assignment PIN_N2 -to CLOCK_50
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to CLOCK_50
+
+# ─── KHÔNG assign bất kỳ I/O pin nào khác ─────────────────────────────────────
+# Quartus Fitter sẽ tự auto-assign KEY, UART, LED vào các pin hợp lệ
+# Điều này đảm bảo Fitter KHÔNG báo lỗi "illegal location assignment"
+set_global_assignment -name PARTITION_NETLIST_TYPE SOURCE -section_id Top
+set_global_assignment -name PARTITION_FITTER_PRESERVATION_LEVEL PLACEMENT_AND_ROUTING -section_id Top
+set_global_assignment -name PARTITION_COLOR 16764057 -section_id Top
+set_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -section_id Top
+set_global_assignment -name LAST_QUARTUS_VERSION "13.0 SP1"
+set_global_assignment -name RESERVE_ALL_UNUSED_PINS_NO_OUTPUT_GND "AS INPUT TRI-STATED"

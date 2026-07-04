@@ -1,0 +1,9 @@
+<?xml version="1.0" ?>
+<LOG_ROOT>
+	<PROJECT NAME="picorv32_ascon_de2">
+		<CBX_INST_ENTRY INSTANCE_NAME="|soc_top_de2|soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0" CBX_FILE_NAME="altsyncram_bnd1.tdf"/>
+		<CBX_INST_ENTRY INSTANCE_NAME="|soc_top_de2|soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_1" CBX_FILE_NAME="altsyncram_bnd1.tdf"/>
+		<CBX_INST_ENTRY INSTANCE_NAME="|soc_top_de2|soc_top:u_soc|soc_ram:u_ram|altsyncram:mem_rtl_0" CBX_FILE_NAME="altsyncram_fjg1.tdf"/>
+		<CBX_INST_ENTRY INSTANCE_NAME="|soc_top_de2|soc_top:u_soc|soc_rom:u_rom|altsyncram:mem_rtl_0" CBX_FILE_NAME="altsyncram_9l81.tdf"/>
+	</PROJECT>
+</LOG_ROOT>

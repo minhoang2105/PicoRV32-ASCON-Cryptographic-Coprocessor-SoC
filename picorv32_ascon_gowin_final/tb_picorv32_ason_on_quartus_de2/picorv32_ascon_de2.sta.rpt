@@ -1,0 +1,963 @@
+TimeQuest Timing Analyzer report for picorv32_ascon_de2
+Thu Jun 11 16:15:13 2026
+Quartus II 64-Bit Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Web Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. TimeQuest Timing Analyzer Summary
+  3. Parallel Compilation
+  4. SDC File List
+  5. Clocks
+  6. Slow Model Fmax Summary
+  7. Slow Model Setup Summary
+  8. Slow Model Hold Summary
+  9. Slow Model Recovery Summary
+ 10. Slow Model Removal Summary
+ 11. Slow Model Minimum Pulse Width Summary
+ 12. Slow Model Setup: 'CLOCK_50'
+ 13. Slow Model Hold: 'CLOCK_50'
+ 14. Slow Model Minimum Pulse Width: 'CLOCK_50'
+ 15. Slow Model Datasheet Report
+ 16. Fast Model Setup Summary
+ 17. Fast Model Hold Summary
+ 18. Fast Model Recovery Summary
+ 19. Fast Model Removal Summary
+ 20. Fast Model Minimum Pulse Width Summary
+ 21. Fast Model Setup: 'CLOCK_50'
+ 22. Fast Model Hold: 'CLOCK_50'
+ 23. Fast Model Minimum Pulse Width: 'CLOCK_50'
+ 24. Fast Model Datasheet Report
+ 25. Multicorner Timing Analysis Summary
+ 26. Setup Transfers
+ 27. Hold Transfers
+ 28. Report TCCS
+ 29. Report RSKM
+ 30. Unconstrained Paths
+ 31. TimeQuest Timing Analyzer Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 1991-2013 Altera Corporation
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, Altera MegaCore Function License 
+Agreement, or other applicable license agreement, including, 
+without limitation, that your use is for the sole purpose of 
+programming logic devices manufactured by Altera and sold by 
+Altera or its authorized distributors.  Please refer to the 
+applicable agreement for further details.
+
+
+
++----------------------------------------------------------------------------------------+
+; TimeQuest Timing Analyzer Summary                                                      ;
++--------------------+-------------------------------------------------------------------+
+; Quartus II Version ; Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Web Edition ;
+; Revision Name      ; picorv32_ascon_de2                                                ;
+; Device Family      ; Cyclone II                                                        ;
+; Device Name        ; EP2C35F672C6                                                      ;
+; Timing Models      ; Final                                                             ;
+; Delay Model        ; Combined                                                          ;
+; Rise/Fall Delays   ; Unavailable                                                       ;
++--------------------+-------------------------------------------------------------------+
+
+
+Parallel compilation was disabled, but you have multiple processors available. Enable parallel compilation to reduce compilation time.
++-------------------------------------+
+; Parallel Compilation                ;
++----------------------------+--------+
+; Processors                 ; Number ;
++----------------------------+--------+
+; Number detected on machine ; 16     ;
+; Maximum allowed            ; 1      ;
++----------------------------+--------+
+
+
++---------------------------------------------------+
+; SDC File List                                     ;
++---------------+--------+--------------------------+
+; SDC File Path ; Status ; Read at                  ;
++---------------+--------+--------------------------+
+; de2_board.sdc ; OK     ; Thu Jun 11 16:15:12 2026 ;
++---------------+--------+--------------------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Clocks                                                                                                                                                                               ;
++------------+------+--------+-----------+-------+--------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+--------+--------------+
+; Clock Name ; Type ; Period ; Frequency ; Rise  ; Fall   ; Duty Cycle ; Divide by ; Multiply by ; Phase ; Offset ; Edge List ; Edge Shift ; Inverted ; Master ; Source ; Targets      ;
++------------+------+--------+-----------+-------+--------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+--------+--------------+
+; CLOCK_50   ; Base ; 20.000 ; 50.0 MHz  ; 0.000 ; 10.000 ;            ;           ;             ;       ;        ;           ;            ;          ;        ;        ; { CLOCK_50 } ;
++------------+------+--------+-----------+-------+--------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+--------+--------------+
+
+
++-------------------------------------------------+
+; Slow Model Fmax Summary                         ;
++-----------+-----------------+------------+------+
+; Fmax      ; Restricted Fmax ; Clock Name ; Note ;
++-----------+-----------------+------------+------+
+; 65.86 MHz ; 65.86 MHz       ; CLOCK_50   ;      ;
++-----------+-----------------+------------+------+
+This panel reports FMAX for every clock in the design, regardless of the user-specified clock periods.  FMAX is only computed for paths where the source and destination registers or ports are driven by the same clock.  Paths of different clocks, including generated clocks, are ignored.  For paths between a clock and its inversion, FMAX is computed as if the rising and falling edges are scaled along with FMAX, such that the duty cycle (in terms of a percentage) is maintained. Altera recommends that you always use clock constraints and other slack reports for sign-off analysis.
+
+
++----------------------------------+
+; Slow Model Setup Summary         ;
++----------+-------+---------------+
+; Clock    ; Slack ; End Point TNS ;
++----------+-------+---------------+
+; CLOCK_50 ; 4.817 ; 0.000         ;
++----------+-------+---------------+
+
+
++----------------------------------+
+; Slow Model Hold Summary          ;
++----------+-------+---------------+
+; Clock    ; Slack ; End Point TNS ;
++----------+-------+---------------+
+; CLOCK_50 ; 0.391 ; 0.000         ;
++----------+-------+---------------+
+
+
+-------------------------------
+; Slow Model Recovery Summary ;
+-------------------------------
+No paths to report.
+
+
+------------------------------
+; Slow Model Removal Summary ;
+------------------------------
+No paths to report.
+
+
++----------------------------------------+
+; Slow Model Minimum Pulse Width Summary ;
++----------+-------+---------------------+
+; Clock    ; Slack ; End Point TNS       ;
++----------+-------+---------------------+
+; CLOCK_50 ; 7.873 ; 0.000               ;
++----------+-------+---------------------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Slow Model Setup: 'CLOCK_50'                                                                                                                                                                                                                   ;
++-------+-------------------------------------------+----------------------------------------------------------------------------------------------------------------------+--------------+-------------+--------------+------------+------------+
+; Slack ; From Node                                 ; To Node                                                                                                              ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++-------+-------------------------------------------+----------------------------------------------------------------------------------------------------------------------+--------------+-------------+--------------+------------+------------+
+; 4.817 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[11] ; soc_top:u_soc|picorv32:u_cpu|reg_out[25]                                                                             ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.008     ; 15.211     ;
+; 4.880 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[7]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[25]                                                                             ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.008     ; 15.148     ;
+; 4.971 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[6]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[25]                                                                             ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.008     ; 15.057     ;
+; 5.099 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[5]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[25]                                                                             ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.008     ; 14.929     ;
+; 5.187 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[11] ; soc_top:u_soc|picorv32:u_cpu|reg_out[7]                                                                              ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.004     ; 14.845     ;
+; 5.194 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[11] ; soc_top:u_soc|picorv32:u_cpu|reg_out[1]                                                                              ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.010     ; 14.832     ;
+; 5.223 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[11] ; soc_top:u_soc|picorv32:u_cpu|reg_out[28]                                                                             ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.004     ; 14.809     ;
+; 5.250 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[7]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[7]                                                                              ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.004     ; 14.782     ;
+; 5.257 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[7]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[1]                                                                              ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.010     ; 14.769     ;
+; 5.286 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[7]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[28]                                                                             ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.004     ; 14.746     ;
+; 5.332 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[4]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[25]                                                                             ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.010     ; 14.694     ;
+; 5.341 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[6]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[7]                                                                              ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.004     ; 14.691     ;
+; 5.348 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[6]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[1]                                                                              ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.010     ; 14.678     ;
+; 5.360 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[11] ; soc_top:u_soc|picorv32:u_cpu|instr_jalr                                                                              ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.006     ; 14.670     ;
+; 5.366 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[11] ; soc_top:u_soc|picorv32:u_cpu|reg_out[12]                                                                             ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.012     ; 14.658     ;
+; 5.377 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[6]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[28]                                                                             ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.004     ; 14.655     ;
+; 5.421 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[4]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[28]                                                                             ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.006     ; 14.609     ;
+; 5.423 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[7]  ; soc_top:u_soc|picorv32:u_cpu|instr_jalr                                                                              ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.006     ; 14.607     ;
+; 5.429 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[7]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[12]                                                                             ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.012     ; 14.595     ;
+; 5.435 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[3]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[18]                                                                             ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.007     ; 14.594     ;
+; 5.458 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[11] ; soc_top:u_soc|picorv32:u_cpu|reg_out[9]                                                                              ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.012     ; 14.566     ;
+; 5.469 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[5]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[7]                                                                              ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.004     ; 14.563     ;
+; 5.476 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[5]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[1]                                                                              ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.010     ; 14.550     ;
+; 5.488 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[11] ; soc_top:u_soc|picorv32:u_cpu|reg_out[3]                                                                              ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.010     ; 14.538     ;
+; 5.496 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[11] ; soc_top:u_soc|picorv32:u_cpu|reg_out[19]                                                                             ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.008     ; 14.532     ;
+; 5.505 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[5]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[28]                                                                             ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.004     ; 14.527     ;
+; 5.514 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[6]  ; soc_top:u_soc|picorv32:u_cpu|instr_jalr                                                                              ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.006     ; 14.516     ;
+; 5.520 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[6]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[12]                                                                             ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.012     ; 14.504     ;
+; 5.521 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[7]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[9]                                                                              ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.012     ; 14.503     ;
+; 5.551 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[7]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[3]                                                                              ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.010     ; 14.475     ;
+; 5.559 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[7]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[19]                                                                             ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.008     ; 14.469     ;
+; 5.608 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[11] ; soc_top:u_soc|picorv32:u_cpu|decoded_imm_j[5]                                                                        ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.020     ; 14.408     ;
+; 5.612 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[6]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[9]                                                                              ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.012     ; 14.412     ;
+; 5.624 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[2]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[7]                                                                              ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.006     ; 14.406     ;
+; 5.631 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[3]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[7]                                                                              ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.006     ; 14.399     ;
+; 5.642 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[8]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[25]                                                                             ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.008     ; 14.386     ;
+; 5.642 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[5]  ; soc_top:u_soc|picorv32:u_cpu|instr_jalr                                                                              ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.006     ; 14.388     ;
+; 5.642 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[6]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[3]                                                                              ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.010     ; 14.384     ;
+; 5.644 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[2]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[18]                                                                             ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.007     ; 14.385     ;
+; 5.648 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[5]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[12]                                                                             ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.012     ; 14.376     ;
+; 5.650 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[6]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[19]                                                                             ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.008     ; 14.378     ;
+; 5.671 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[7]  ; soc_top:u_soc|picorv32:u_cpu|decoded_imm_j[5]                                                                        ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.020     ; 14.345     ;
+; 5.676 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[2]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[28]                                                                             ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.006     ; 14.354     ;
+; 5.692 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[11] ; soc_top:u_soc|picorv32:u_cpu|reg_out[4]                                                                              ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.007     ; 14.337     ;
+; 5.709 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[4]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[1]                                                                              ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.012     ; 14.315     ;
+; 5.725 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[11] ; soc_top:u_soc|picorv32:u_cpu|reg_out[16]                                                                             ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.008     ; 14.303     ;
+; 5.728 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[11] ; soc_top:u_soc|picorv32:u_cpu|decoded_imm_j[7]                                                                        ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.020     ; 14.288     ;
+; 5.740 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[5]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[9]                                                                              ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.012     ; 14.284     ;
+; 5.742 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[10] ; soc_top:u_soc|picorv32:u_cpu|reg_out[28]                                                                             ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.004     ; 14.290     ;
+; 5.755 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[7]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[4]                                                                              ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.007     ; 14.274     ;
+; 5.762 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[6]  ; soc_top:u_soc|picorv32:u_cpu|decoded_imm_j[5]                                                                        ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.020     ; 14.254     ;
+; 5.763 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[11] ; soc_top:u_soc|picorv32:u_cpu|decoded_imm_j[12]                                                                       ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.020     ; 14.253     ;
+; 5.770 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[5]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[3]                                                                              ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.010     ; 14.256     ;
+; 5.778 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[5]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[19]                                                                             ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.008     ; 14.250     ;
+; 5.788 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[7]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[16]                                                                             ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.008     ; 14.240     ;
+; 5.791 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[7]  ; soc_top:u_soc|picorv32:u_cpu|decoded_imm_j[7]                                                                        ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.020     ; 14.225     ;
+; 5.794 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[11] ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~portb_address_reg2 ; CLOCK_50     ; CLOCK_50    ; 20.000       ; 0.087      ; 14.258     ;
+; 5.797 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[11] ; soc_top:u_soc|picorv32:u_cpu|reg_out[27]                                                                             ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.008     ; 14.231     ;
+; 5.822 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[4]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[7]                                                                              ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.006     ; 14.208     ;
+; 5.826 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[7]  ; soc_top:u_soc|picorv32:u_cpu|decoded_imm_j[12]                                                                       ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.020     ; 14.190     ;
+; 5.831 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[10] ; soc_top:u_soc|picorv32:u_cpu|reg_out[25]                                                                             ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.008     ; 14.197     ;
+; 5.831 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[2]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[6]                                                                              ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.011     ; 14.194     ;
+; 5.846 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[6]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[4]                                                                              ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.007     ; 14.183     ;
+; 5.856 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[2]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[30]                                                                             ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.010     ; 14.170     ;
+; 5.857 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[7]  ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~portb_address_reg2 ; CLOCK_50     ; CLOCK_50    ; 20.000       ; 0.087      ; 14.195     ;
+; 5.860 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[7]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[27]                                                                             ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.008     ; 14.168     ;
+; 5.879 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[6]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[16]                                                                             ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.008     ; 14.149     ;
+; 5.882 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[6]  ; soc_top:u_soc|picorv32:u_cpu|decoded_imm_j[7]                                                                        ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.020     ; 14.134     ;
+; 5.886 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[11] ; soc_top:u_soc|picorv32:u_cpu|reg_out[20]                                                                             ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.010     ; 14.140     ;
+; 5.890 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[5]  ; soc_top:u_soc|picorv32:u_cpu|decoded_imm_j[5]                                                                        ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.020     ; 14.126     ;
+; 5.890 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[4]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[4]                                                                              ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.009     ; 14.137     ;
+; 5.917 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[6]  ; soc_top:u_soc|picorv32:u_cpu|decoded_imm_j[12]                                                                       ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.020     ; 14.099     ;
+; 5.917 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[10] ; soc_top:u_soc|picorv32:u_cpu|reg_out[27]                                                                             ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.008     ; 14.111     ;
+; 5.930 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[11] ; soc_top:u_soc|picorv32:u_cpu|reg_out[17]                                                                             ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.005     ; 14.101     ;
+; 5.932 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[11] ; soc_top:u_soc|picorv32:u_cpu|reg_out[11]                                                                             ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.012     ; 14.092     ;
+; 5.937 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[10] ; soc_top:u_soc|picorv32:u_cpu|reg_out[17]                                                                             ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.005     ; 14.094     ;
+; 5.944 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[9]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[25]                                                                             ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.008     ; 14.084     ;
+; 5.946 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[11] ; soc_top:u_soc|picorv32:u_cpu|mem_rdata_q[16]                                                                         ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.003     ; 14.087     ;
+; 5.947 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[3]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[2]                                                                              ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.020     ; 14.069     ;
+; 5.948 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[6]  ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~portb_address_reg2 ; CLOCK_50     ; CLOCK_50    ; 20.000       ; 0.087      ; 14.104     ;
+; 5.949 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[7]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[20]                                                                             ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.010     ; 14.077     ;
+; 5.951 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[6]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[27]                                                                             ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.008     ; 14.077     ;
+; 5.969 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[11] ; soc_top:u_soc|picorv32:u_cpu|reg_out[18]                                                                             ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.005     ; 14.062     ;
+; 5.973 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[4]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[9]                                                                              ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.014     ; 14.049     ;
+; 5.974 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[5]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[4]                                                                              ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.007     ; 14.055     ;
+; 5.993 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[7]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[17]                                                                             ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.005     ; 14.038     ;
+; 5.995 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[7]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[11]                                                                             ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.012     ; 14.029     ;
+; 6.007 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[5]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[16]                                                                             ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.008     ; 14.021     ;
+; 6.009 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[7]  ; soc_top:u_soc|picorv32:u_cpu|mem_rdata_q[16]                                                                         ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.003     ; 14.024     ;
+; 6.010 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[5]  ; soc_top:u_soc|picorv32:u_cpu|decoded_imm_j[7]                                                                        ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.020     ; 14.006     ;
+; 6.012 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[8]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[7]                                                                              ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.004     ; 14.020     ;
+; 6.019 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[8]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[1]                                                                              ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.010     ; 14.007     ;
+; 6.029 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[11] ; soc_top:u_soc|picorv32:u_cpu|reg_out[24]                                                                             ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.010     ; 13.997     ;
+; 6.032 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[7]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[18]                                                                             ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.005     ; 13.999     ;
+; 6.040 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[6]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[20]                                                                             ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.010     ; 13.986     ;
+; 6.041 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[8]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[28]                                                                             ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.004     ; 13.991     ;
+; 6.045 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[5]  ; soc_top:u_soc|picorv32:u_cpu|decoded_imm_j[12]                                                                       ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.020     ; 13.971     ;
+; 6.046 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[2]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[14]                                                                             ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.014     ; 13.976     ;
+; 6.049 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[3]  ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~portb_address_reg3 ; CLOCK_50     ; CLOCK_50    ; 20.000       ; 0.085      ; 14.001     ;
+; 6.059 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[10] ; soc_top:u_soc|picorv32:u_cpu|reg_out[7]                                                                              ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.004     ; 13.973     ;
++-------+-------------------------------------------+----------------------------------------------------------------------------------------------------------------------+--------------+-------------+--------------+------------+------------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Slow Model Hold: 'CLOCK_50'                                                                                                                                                                                                                                                                     ;
++-------+---------------------------------------------------------------------------------------------------------+---------------------------------------------------------------------------------------------------------+--------------+-------------+--------------+------------+------------+
+; Slack ; From Node                                                                                               ; To Node                                                                                                 ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++-------+---------------------------------------------------------------------------------------------------------+---------------------------------------------------------------------------------------------------------+--------------+-------------+--------------+------------+------------+
+; 0.391 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|busy           ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|busy           ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; soc_top:u_soc|picorv32:u_cpu|mem_rdata_q[10]                                                            ; soc_top:u_soc|picorv32:u_cpu|mem_rdata_q[10]                                                            ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; soc_top:u_soc|picorv32:u_cpu|mem_rdata_q[31]                                                            ; soc_top:u_soc|picorv32:u_cpu|mem_rdata_q[31]                                                            ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; soc_top:u_soc|picorv32:u_cpu|latched_stalu                                                              ; soc_top:u_soc|picorv32:u_cpu|latched_stalu                                                              ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; soc_top:u_soc|picorv32:u_cpu|mem_rdata_q[9]                                                             ; soc_top:u_soc|picorv32:u_cpu|mem_rdata_q[9]                                                             ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; soc_top:u_soc|gpio_mmio:u_gpio|out_reg[18]                                                              ; soc_top:u_soc|gpio_mmio:u_gpio|out_reg[18]                                                              ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; soc_top:u_soc|real_uart_mmio:u_uart|rx_bit_cnt[0]                                                       ; soc_top:u_soc|real_uart_mmio:u_uart|rx_bit_cnt[0]                                                       ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; soc_top:u_soc|real_uart_mmio:u_uart|rx_bit_cnt[1]                                                       ; soc_top:u_soc|real_uart_mmio:u_uart|rx_bit_cnt[1]                                                       ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; soc_top:u_soc|real_uart_mmio:u_uart|rx_bit_cnt[2]                                                       ; soc_top:u_soc|real_uart_mmio:u_uart|rx_bit_cnt[2]                                                       ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; soc_top:u_soc|real_uart_mmio:u_uart|rx_bit_cnt[3]                                                       ; soc_top:u_soc|real_uart_mmio:u_uart|rx_bit_cnt[3]                                                       ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; soc_top:u_soc|real_uart_mmio:u_uart|rx_busy                                                             ; soc_top:u_soc|real_uart_mmio:u_uart|rx_busy                                                             ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_len_r[3]  ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_len_r[3]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_len_r[7]  ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_len_r[7]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_len_r[5]    ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_len_r[5]    ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_len_r[5]  ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_len_r[5]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_len_r[4]    ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_len_r[4]    ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_len_r[4]  ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_len_r[4]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_len_r[7]    ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_len_r[7]    ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_len_r[3]    ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_len_r[3]    ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_len_r[6]  ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_len_r[6]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_len_r[6]    ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_len_r[6]    ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|offset[3]      ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|offset[3]      ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|offset[4]      ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|offset[4]      ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|offset[5]      ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|offset[5]      ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|offset[6]      ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|offset[6]      ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_len_r[0]    ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_len_r[0]    ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_len_r[0]  ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_len_r[0]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_len_r[2]    ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_len_r[2]    ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_len_r[2]  ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_len_r[2]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_len_r[1]  ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_len_r[1]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_len_r[1]    ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_len_r[1]    ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|round_cnt[0]   ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|round_cnt[0]   ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|round_cnt[1]   ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|round_cnt[1]   ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|round_cnt[2]   ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|round_cnt[2]   ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|round_cnt[3]   ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|round_cnt[3]   ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|perm_rounds[3] ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|perm_rounds[3] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_buf[130]    ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_buf[130]    ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_buf[194]    ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_buf[194]    ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_buf[2]      ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_buf[2]      ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_buf[66]     ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_buf[66]     ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|mode_r[1]      ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|mode_r[1]      ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; soc_top:u_soc|gpio_mmio:u_gpio|out_reg[15]                                                              ; soc_top:u_soc|gpio_mmio:u_gpio|out_reg[15]                                                              ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; soc_top:u_soc|ascon_mmio:u_ascon|key_reg[79]                                                            ; soc_top:u_soc|ascon_mmio:u_ascon|key_reg[79]                                                            ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; soc_top:u_soc|ascon_mmio:u_ascon|key_reg[111]                                                           ; soc_top:u_soc|ascon_mmio:u_ascon|key_reg[111]                                                           ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; soc_top:u_soc|ascon_mmio:u_ascon|key_reg[47]                                                            ; soc_top:u_soc|ascon_mmio:u_ascon|key_reg[47]                                                            ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; soc_top:u_soc|ascon_mmio:u_ascon|key_reg[15]                                                            ; soc_top:u_soc|ascon_mmio:u_ascon|key_reg[15]                                                            ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; soc_top:u_soc|ascon_mmio:u_ascon|ad_buf_reg[79]                                                         ; soc_top:u_soc|ascon_mmio:u_ascon|ad_buf_reg[79]                                                         ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; soc_top:u_soc|ascon_mmio:u_ascon|ad_buf_reg[47]                                                         ; soc_top:u_soc|ascon_mmio:u_ascon|ad_buf_reg[47]                                                         ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; soc_top:u_soc|ascon_mmio:u_ascon|ad_buf_reg[15]                                                         ; soc_top:u_soc|ascon_mmio:u_ascon|ad_buf_reg[15]                                                         ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; soc_top:u_soc|ascon_mmio:u_ascon|ad_buf_reg[111]                                                        ; soc_top:u_soc|ascon_mmio:u_ascon|ad_buf_reg[111]                                                        ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; soc_top:u_soc|ascon_mmio:u_ascon|ad_buf_reg[239]                                                        ; soc_top:u_soc|ascon_mmio:u_ascon|ad_buf_reg[239]                                                        ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; soc_top:u_soc|ascon_mmio:u_ascon|ad_buf_reg[207]                                                        ; soc_top:u_soc|ascon_mmio:u_ascon|ad_buf_reg[207]                                                        ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; soc_top:u_soc|ascon_mmio:u_ascon|ad_buf_reg[175]                                                        ; soc_top:u_soc|ascon_mmio:u_ascon|ad_buf_reg[175]                                                        ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; soc_top:u_soc|ascon_mmio:u_ascon|ad_buf_reg[143]                                                        ; soc_top:u_soc|ascon_mmio:u_ascon|ad_buf_reg[143]                                                        ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; soc_top:u_soc|ascon_mmio:u_ascon|data_in_reg[207]                                                       ; soc_top:u_soc|ascon_mmio:u_ascon|data_in_reg[207]                                                       ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; soc_top:u_soc|ascon_mmio:u_ascon|data_in_reg[143]                                                       ; soc_top:u_soc|ascon_mmio:u_ascon|data_in_reg[143]                                                       ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; soc_top:u_soc|ascon_mmio:u_ascon|data_in_reg[175]                                                       ; soc_top:u_soc|ascon_mmio:u_ascon|data_in_reg[175]                                                       ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; soc_top:u_soc|ascon_mmio:u_ascon|data_in_reg[239]                                                       ; soc_top:u_soc|ascon_mmio:u_ascon|data_in_reg[239]                                                       ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_buf[207]    ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_buf[207]    ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_buf[143]    ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_buf[143]    ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_buf[15]     ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_buf[15]     ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_buf[79]     ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_buf[79]     ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; soc_top:u_soc|ascon_mmio:u_ascon|data_in_reg[15]                                                        ; soc_top:u_soc|ascon_mmio:u_ascon|data_in_reg[15]                                                        ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_buf[15]   ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_buf[15]   ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; soc_top:u_soc|ascon_mmio:u_ascon|data_in_reg[79]                                                        ; soc_top:u_soc|ascon_mmio:u_ascon|data_in_reg[79]                                                        ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_buf[79]   ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_buf[79]   ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_buf[207]  ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_buf[207]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_buf[143]  ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_buf[143]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_buf[107]  ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_buf[107]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_buf[43]   ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_buf[43]   ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_buf[171]  ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_buf[171]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_buf[235]  ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_buf[235]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_buf[190]    ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_buf[190]    ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_buf[126]    ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_buf[126]    ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_buf[62]     ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_buf[62]     ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_buf[254]    ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_buf[254]    ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_buf[254]  ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_buf[254]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_buf[126]  ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_buf[126]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_buf[62]   ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_buf[62]   ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_buf[190]  ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_buf[190]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_buf[145]  ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_buf[145]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_buf[17]   ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_buf[17]   ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_buf[81]   ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_buf[81]   ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_buf[209]  ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_buf[209]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_buf[81]     ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_buf[81]     ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_buf[17]     ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_buf[17]     ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_buf[209]    ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_buf[209]    ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_buf[145]    ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_buf[145]    ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_buf[228]  ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_buf[228]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_buf[100]  ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_buf[100]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_buf[36]   ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_buf[36]   ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_buf[164]  ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_buf[164]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|xof_len_r[1]   ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|xof_len_r[1]   ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|xof_len_r[3]   ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|xof_len_r[3]   ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|out_rem[3]     ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|out_rem[3]     ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_buf[104]    ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_buf[104]    ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_buf[40]     ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_buf[40]     ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_buf[232]    ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_buf[232]    ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_buf[168]    ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_buf[168]    ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|key_r[68]      ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|key_r[68]      ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
++-------+---------------------------------------------------------------------------------------------------------+---------------------------------------------------------------------------------------------------------+--------------+-------------+--------------+------------+------------+
+
+
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Slow Model Minimum Pulse Width: 'CLOCK_50'                                                                                                                                                              ;
++-------+--------------+----------------+------------------+----------+------------+----------------------------------------------------------------------------------------------------------------------+
+; Slack ; Actual Width ; Required Width ; Type             ; Clock    ; Clock Edge ; Target                                                                                                               ;
++-------+--------------+----------------+------------------+----------+------------+----------------------------------------------------------------------------------------------------------------------+
+; 7.873 ; 10.000       ; 2.127          ; High Pulse Width ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_address_reg0 ;
+; 7.873 ; 10.000       ; 2.127          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_address_reg0 ;
+; 7.873 ; 10.000       ; 2.127          ; High Pulse Width ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_address_reg1 ;
+; 7.873 ; 10.000       ; 2.127          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_address_reg1 ;
+; 7.873 ; 10.000       ; 2.127          ; High Pulse Width ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_address_reg2 ;
+; 7.873 ; 10.000       ; 2.127          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_address_reg2 ;
+; 7.873 ; 10.000       ; 2.127          ; High Pulse Width ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_address_reg3 ;
+; 7.873 ; 10.000       ; 2.127          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_address_reg3 ;
+; 7.873 ; 10.000       ; 2.127          ; High Pulse Width ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_address_reg4 ;
+; 7.873 ; 10.000       ; 2.127          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_address_reg4 ;
+; 7.873 ; 10.000       ; 2.127          ; High Pulse Width ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg0  ;
+; 7.873 ; 10.000       ; 2.127          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg0  ;
+; 7.873 ; 10.000       ; 2.127          ; High Pulse Width ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg1  ;
+; 7.873 ; 10.000       ; 2.127          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg1  ;
+; 7.873 ; 10.000       ; 2.127          ; High Pulse Width ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg10 ;
+; 7.873 ; 10.000       ; 2.127          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg10 ;
+; 7.873 ; 10.000       ; 2.127          ; High Pulse Width ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg11 ;
+; 7.873 ; 10.000       ; 2.127          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg11 ;
+; 7.873 ; 10.000       ; 2.127          ; High Pulse Width ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg12 ;
+; 7.873 ; 10.000       ; 2.127          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg12 ;
+; 7.873 ; 10.000       ; 2.127          ; High Pulse Width ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg13 ;
+; 7.873 ; 10.000       ; 2.127          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg13 ;
+; 7.873 ; 10.000       ; 2.127          ; High Pulse Width ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg14 ;
+; 7.873 ; 10.000       ; 2.127          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg14 ;
+; 7.873 ; 10.000       ; 2.127          ; High Pulse Width ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg15 ;
+; 7.873 ; 10.000       ; 2.127          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg15 ;
+; 7.873 ; 10.000       ; 2.127          ; High Pulse Width ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg16 ;
+; 7.873 ; 10.000       ; 2.127          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg16 ;
+; 7.873 ; 10.000       ; 2.127          ; High Pulse Width ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg17 ;
+; 7.873 ; 10.000       ; 2.127          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg17 ;
+; 7.873 ; 10.000       ; 2.127          ; High Pulse Width ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg18 ;
+; 7.873 ; 10.000       ; 2.127          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg18 ;
+; 7.873 ; 10.000       ; 2.127          ; High Pulse Width ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg19 ;
+; 7.873 ; 10.000       ; 2.127          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg19 ;
+; 7.873 ; 10.000       ; 2.127          ; High Pulse Width ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg2  ;
+; 7.873 ; 10.000       ; 2.127          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg2  ;
+; 7.873 ; 10.000       ; 2.127          ; High Pulse Width ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg20 ;
+; 7.873 ; 10.000       ; 2.127          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg20 ;
+; 7.873 ; 10.000       ; 2.127          ; High Pulse Width ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg21 ;
+; 7.873 ; 10.000       ; 2.127          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg21 ;
+; 7.873 ; 10.000       ; 2.127          ; High Pulse Width ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg22 ;
+; 7.873 ; 10.000       ; 2.127          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg22 ;
+; 7.873 ; 10.000       ; 2.127          ; High Pulse Width ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg23 ;
+; 7.873 ; 10.000       ; 2.127          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg23 ;
+; 7.873 ; 10.000       ; 2.127          ; High Pulse Width ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg24 ;
+; 7.873 ; 10.000       ; 2.127          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg24 ;
+; 7.873 ; 10.000       ; 2.127          ; High Pulse Width ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg25 ;
+; 7.873 ; 10.000       ; 2.127          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg25 ;
+; 7.873 ; 10.000       ; 2.127          ; High Pulse Width ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg26 ;
+; 7.873 ; 10.000       ; 2.127          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg26 ;
+; 7.873 ; 10.000       ; 2.127          ; High Pulse Width ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg27 ;
+; 7.873 ; 10.000       ; 2.127          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg27 ;
+; 7.873 ; 10.000       ; 2.127          ; High Pulse Width ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg28 ;
+; 7.873 ; 10.000       ; 2.127          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg28 ;
+; 7.873 ; 10.000       ; 2.127          ; High Pulse Width ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg29 ;
+; 7.873 ; 10.000       ; 2.127          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg29 ;
+; 7.873 ; 10.000       ; 2.127          ; High Pulse Width ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg3  ;
+; 7.873 ; 10.000       ; 2.127          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg3  ;
+; 7.873 ; 10.000       ; 2.127          ; High Pulse Width ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg30 ;
+; 7.873 ; 10.000       ; 2.127          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg30 ;
+; 7.873 ; 10.000       ; 2.127          ; High Pulse Width ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg31 ;
+; 7.873 ; 10.000       ; 2.127          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg31 ;
+; 7.873 ; 10.000       ; 2.127          ; High Pulse Width ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg4  ;
+; 7.873 ; 10.000       ; 2.127          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg4  ;
+; 7.873 ; 10.000       ; 2.127          ; High Pulse Width ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg5  ;
+; 7.873 ; 10.000       ; 2.127          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg5  ;
+; 7.873 ; 10.000       ; 2.127          ; High Pulse Width ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg6  ;
+; 7.873 ; 10.000       ; 2.127          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg6  ;
+; 7.873 ; 10.000       ; 2.127          ; High Pulse Width ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg7  ;
+; 7.873 ; 10.000       ; 2.127          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg7  ;
+; 7.873 ; 10.000       ; 2.127          ; High Pulse Width ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg8  ;
+; 7.873 ; 10.000       ; 2.127          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg8  ;
+; 7.873 ; 10.000       ; 2.127          ; High Pulse Width ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg9  ;
+; 7.873 ; 10.000       ; 2.127          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg9  ;
+; 7.873 ; 10.000       ; 2.127          ; High Pulse Width ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_memory_reg0  ;
+; 7.873 ; 10.000       ; 2.127          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_memory_reg0  ;
+; 7.873 ; 10.000       ; 2.127          ; High Pulse Width ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_we_reg       ;
+; 7.873 ; 10.000       ; 2.127          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_we_reg       ;
+; 7.873 ; 10.000       ; 2.127          ; High Pulse Width ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~portb_address_reg0 ;
+; 7.873 ; 10.000       ; 2.127          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~portb_address_reg0 ;
+; 7.873 ; 10.000       ; 2.127          ; High Pulse Width ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~portb_address_reg1 ;
+; 7.873 ; 10.000       ; 2.127          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~portb_address_reg1 ;
+; 7.873 ; 10.000       ; 2.127          ; High Pulse Width ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~portb_address_reg2 ;
+; 7.873 ; 10.000       ; 2.127          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~portb_address_reg2 ;
+; 7.873 ; 10.000       ; 2.127          ; High Pulse Width ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~portb_address_reg3 ;
+; 7.873 ; 10.000       ; 2.127          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~portb_address_reg3 ;
+; 7.873 ; 10.000       ; 2.127          ; High Pulse Width ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~portb_address_reg4 ;
+; 7.873 ; 10.000       ; 2.127          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~portb_address_reg4 ;
+; 7.873 ; 10.000       ; 2.127          ; High Pulse Width ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a10~porta_memory_reg0 ;
+; 7.873 ; 10.000       ; 2.127          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a10~porta_memory_reg0 ;
+; 7.873 ; 10.000       ; 2.127          ; High Pulse Width ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a11~porta_memory_reg0 ;
+; 7.873 ; 10.000       ; 2.127          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a11~porta_memory_reg0 ;
+; 7.873 ; 10.000       ; 2.127          ; High Pulse Width ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a12~porta_memory_reg0 ;
+; 7.873 ; 10.000       ; 2.127          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a12~porta_memory_reg0 ;
+; 7.873 ; 10.000       ; 2.127          ; High Pulse Width ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a13~porta_memory_reg0 ;
+; 7.873 ; 10.000       ; 2.127          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a13~porta_memory_reg0 ;
+; 7.873 ; 10.000       ; 2.127          ; High Pulse Width ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a14~porta_memory_reg0 ;
+; 7.873 ; 10.000       ; 2.127          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a14~porta_memory_reg0 ;
+; 7.873 ; 10.000       ; 2.127          ; High Pulse Width ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a15~porta_memory_reg0 ;
+; 7.873 ; 10.000       ; 2.127          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a15~porta_memory_reg0 ;
++-------+--------------+----------------+------------------+----------+------------+----------------------------------------------------------------------------------------------------------------------+
+
+
+-------------------------------
+; Slow Model Datasheet Report ;
+-------------------------------
+Nothing to report.
+
+
++-----------------------------------+
+; Fast Model Setup Summary          ;
++----------+--------+---------------+
+; Clock    ; Slack  ; End Point TNS ;
++----------+--------+---------------+
+; CLOCK_50 ; 13.237 ; 0.000         ;
++----------+--------+---------------+
+
+
++----------------------------------+
+; Fast Model Hold Summary          ;
++----------+-------+---------------+
+; Clock    ; Slack ; End Point TNS ;
++----------+-------+---------------+
+; CLOCK_50 ; 0.215 ; 0.000         ;
++----------+-------+---------------+
+
+
+-------------------------------
+; Fast Model Recovery Summary ;
+-------------------------------
+No paths to report.
+
+
+------------------------------
+; Fast Model Removal Summary ;
+------------------------------
+No paths to report.
+
+
++----------------------------------------+
+; Fast Model Minimum Pulse Width Summary ;
++----------+-------+---------------------+
+; Clock    ; Slack ; End Point TNS       ;
++----------+-------+---------------------+
+; CLOCK_50 ; 7.873 ; 0.000               ;
++----------+-------+---------------------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Fast Model Setup: 'CLOCK_50'                                                                                                                                                                                                                    ;
++--------+-------------------------------------------+----------------------------------------------------------------------------------------------------------------------+--------------+-------------+--------------+------------+------------+
+; Slack  ; From Node                                 ; To Node                                                                                                              ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++--------+-------------------------------------------+----------------------------------------------------------------------------------------------------------------------+--------------+-------------+--------------+------------+------------+
+; 13.237 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[11] ; soc_top:u_soc|picorv32:u_cpu|reg_out[25]                                                                             ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.009     ; 6.786      ;
+; 13.265 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[7]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[25]                                                                             ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.009     ; 6.758      ;
+; 13.329 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[6]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[25]                                                                             ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.009     ; 6.694      ;
+; 13.383 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[5]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[25]                                                                             ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.009     ; 6.640      ;
+; 13.389 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[11] ; soc_top:u_soc|picorv32:u_cpu|reg_out[7]                                                                              ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.003     ; 6.640      ;
+; 13.417 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[7]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[7]                                                                              ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.003     ; 6.612      ;
+; 13.423 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[11] ; soc_top:u_soc|picorv32:u_cpu|reg_out[1]                                                                              ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.011     ; 6.598      ;
+; 13.441 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[11] ; soc_top:u_soc|picorv32:u_cpu|instr_jalr                                                                              ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.007     ; 6.584      ;
+; 13.451 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[7]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[1]                                                                              ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.011     ; 6.570      ;
+; 13.458 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[3]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[18]                                                                             ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.009     ; 6.565      ;
+; 13.469 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[7]  ; soc_top:u_soc|picorv32:u_cpu|instr_jalr                                                                              ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.007     ; 6.556      ;
+; 13.471 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[4]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[28]                                                                             ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.007     ; 6.554      ;
+; 13.481 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[6]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[7]                                                                              ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.003     ; 6.548      ;
+; 13.503 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[11] ; soc_top:u_soc|picorv32:u_cpu|reg_out[28]                                                                             ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.005     ; 6.524      ;
+; 13.510 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[11] ; soc_top:u_soc|picorv32:u_cpu|reg_out[12]                                                                             ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.013     ; 6.509      ;
+; 13.515 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[6]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[1]                                                                              ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.011     ; 6.506      ;
+; 13.527 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[4]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[25]                                                                             ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.011     ; 6.494      ;
+; 13.529 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[11] ; soc_top:u_soc|picorv32:u_cpu|reg_out[9]                                                                              ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.012     ; 6.491      ;
+; 13.531 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[7]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[28]                                                                             ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.005     ; 6.496      ;
+; 13.533 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[6]  ; soc_top:u_soc|picorv32:u_cpu|instr_jalr                                                                              ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.007     ; 6.492      ;
+; 13.535 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[5]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[7]                                                                              ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.003     ; 6.494      ;
+; 13.538 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[7]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[12]                                                                             ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.013     ; 6.481      ;
+; 13.552 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[11] ; soc_top:u_soc|picorv32:u_cpu|decoded_imm_j[5]                                                                        ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.020     ; 6.460      ;
+; 13.552 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[2]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[18]                                                                             ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.009     ; 6.471      ;
+; 13.557 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[7]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[9]                                                                              ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.012     ; 6.463      ;
+; 13.569 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[5]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[1]                                                                              ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.011     ; 6.452      ;
+; 13.580 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[7]  ; soc_top:u_soc|picorv32:u_cpu|decoded_imm_j[5]                                                                        ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.020     ; 6.432      ;
+; 13.584 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[11] ; soc_top:u_soc|picorv32:u_cpu|reg_out[19]                                                                             ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.009     ; 6.439      ;
+; 13.587 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[5]  ; soc_top:u_soc|picorv32:u_cpu|instr_jalr                                                                              ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.007     ; 6.438      ;
+; 13.595 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[6]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[28]                                                                             ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.005     ; 6.432      ;
+; 13.601 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[3]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[7]                                                                              ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.005     ; 6.426      ;
+; 13.602 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[6]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[12]                                                                             ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.013     ; 6.417      ;
+; 13.603 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[11] ; soc_top:u_soc|picorv32:u_cpu|decoded_imm_j[12]                                                                       ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.020     ; 6.409      ;
+; 13.608 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[2]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[7]                                                                              ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.005     ; 6.419      ;
+; 13.612 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[7]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[19]                                                                             ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.009     ; 6.411      ;
+; 13.614 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[8]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[25]                                                                             ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.009     ; 6.409      ;
+; 13.621 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[6]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[9]                                                                              ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.012     ; 6.399      ;
+; 13.629 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[11] ; soc_top:u_soc|picorv32:u_cpu|reg_out[4]                                                                              ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.008     ; 6.395      ;
+; 13.631 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[7]  ; soc_top:u_soc|picorv32:u_cpu|decoded_imm_j[12]                                                                       ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.020     ; 6.381      ;
+; 13.636 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[11] ; soc_top:u_soc|picorv32:u_cpu|reg_out[3]                                                                              ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.011     ; 6.385      ;
+; 13.639 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[4]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[7]                                                                              ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.005     ; 6.388      ;
+; 13.644 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[6]  ; soc_top:u_soc|picorv32:u_cpu|decoded_imm_j[5]                                                                        ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.020     ; 6.368      ;
+; 13.649 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[5]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[28]                                                                             ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.005     ; 6.378      ;
+; 13.653 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[11] ; soc_top:u_soc|picorv32:u_cpu|reg_out[16]                                                                             ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.009     ; 6.370      ;
+; 13.656 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[5]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[12]                                                                             ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.013     ; 6.363      ;
+; 13.657 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[10] ; soc_top:u_soc|picorv32:u_cpu|reg_out[27]                                                                             ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.009     ; 6.366      ;
+; 13.657 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[7]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[4]                                                                              ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.008     ; 6.367      ;
+; 13.658 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[4]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[4]                                                                              ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.010     ; 6.364      ;
+; 13.659 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[10] ; soc_top:u_soc|picorv32:u_cpu|reg_out[28]                                                                             ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.005     ; 6.368      ;
+; 13.662 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[10] ; soc_top:u_soc|picorv32:u_cpu|reg_out[17]                                                                             ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.007     ; 6.363      ;
+; 13.664 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[7]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[3]                                                                              ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.011     ; 6.357      ;
+; 13.675 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[11] ; soc_top:u_soc|picorv32:u_cpu|decoded_imm_j[7]                                                                        ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.020     ; 6.337      ;
+; 13.675 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[5]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[9]                                                                              ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.012     ; 6.345      ;
+; 13.676 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[6]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[19]                                                                             ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.009     ; 6.347      ;
+; 13.681 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[7]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[16]                                                                             ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.009     ; 6.342      ;
+; 13.688 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[2]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[30]                                                                             ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.011     ; 6.333      ;
+; 13.691 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[2]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[28]                                                                             ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.007     ; 6.334      ;
+; 13.695 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[6]  ; soc_top:u_soc|picorv32:u_cpu|decoded_imm_j[12]                                                                       ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.020     ; 6.317      ;
+; 13.697 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[11] ; soc_top:u_soc|picorv32:u_cpu|reg_out[27]                                                                             ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.009     ; 6.326      ;
+; 13.698 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[10] ; soc_top:u_soc|picorv32:u_cpu|reg_out[25]                                                                             ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.009     ; 6.325      ;
+; 13.698 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[5]  ; soc_top:u_soc|picorv32:u_cpu|decoded_imm_j[5]                                                                        ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.020     ; 6.314      ;
+; 13.702 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[11] ; soc_top:u_soc|picorv32:u_cpu|reg_out[17]                                                                             ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.007     ; 6.323      ;
+; 13.703 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[7]  ; soc_top:u_soc|picorv32:u_cpu|decoded_imm_j[7]                                                                        ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.020     ; 6.309      ;
+; 13.703 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[2]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[6]                                                                              ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.012     ; 6.317      ;
+; 13.712 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[11] ; soc_top:u_soc|picorv32:u_cpu|reg_out[20]                                                                             ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.011     ; 6.309      ;
+; 13.712 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[11] ; soc_top:u_soc|picorv32:u_cpu|reg_out[11]                                                                             ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.013     ; 6.307      ;
+; 13.713 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[4]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[1]                                                                              ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.013     ; 6.306      ;
+; 13.714 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[3]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[2]                                                                              ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.021     ; 6.297      ;
+; 13.721 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[6]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[4]                                                                              ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.008     ; 6.303      ;
+; 13.728 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[6]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[3]                                                                              ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.011     ; 6.293      ;
+; 13.730 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[5]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[19]                                                                             ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.009     ; 6.293      ;
+; 13.737 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[9]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[25]                                                                             ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.009     ; 6.286      ;
+; 13.738 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[11] ; soc_top:u_soc|picorv32:u_cpu|reg_out[24]                                                                             ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.011     ; 6.283      ;
+; 13.738 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[10] ; soc_top:u_soc|picorv32:u_cpu|reg_out[7]                                                                              ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.003     ; 6.291      ;
+; 13.740 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[11] ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~portb_address_reg2 ; CLOCK_50     ; CLOCK_50    ; 20.000       ; 0.068      ; 6.327      ;
+; 13.740 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[7]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[20]                                                                             ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.011     ; 6.281      ;
+; 13.740 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[7]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[11]                                                                             ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.013     ; 6.279      ;
+; 13.745 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[6]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[16]                                                                             ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.009     ; 6.278      ;
+; 13.749 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[5]  ; soc_top:u_soc|picorv32:u_cpu|decoded_imm_j[12]                                                                       ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.020     ; 6.263      ;
+; 13.750 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[8]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[28]                                                                             ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.005     ; 6.277      ;
+; 13.750 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[10] ; soc_top:u_soc|picorv32:u_cpu|reg_out[30]                                                                             ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.009     ; 6.273      ;
+; 13.756 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[3]  ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~portb_address_reg3 ; CLOCK_50     ; CLOCK_50    ; 20.000       ; 0.066      ; 6.309      ;
+; 13.757 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[11] ; soc_top:u_soc|picorv32:u_cpu|mem_rdata_q[16]                                                                         ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.002     ; 6.273      ;
+; 13.758 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[7]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[27]                                                                             ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.009     ; 6.265      ;
+; 13.766 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[8]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[7]                                                                              ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.003     ; 6.263      ;
+; 13.766 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[7]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[24]                                                                             ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.011     ; 6.255      ;
+; 13.767 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[6]  ; soc_top:u_soc|picorv32:u_cpu|decoded_imm_j[7]                                                                        ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.020     ; 6.245      ;
+; 13.768 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[7]  ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~portb_address_reg2 ; CLOCK_50     ; CLOCK_50    ; 20.000       ; 0.068      ; 6.299      ;
+; 13.772 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[10] ; soc_top:u_soc|picorv32:u_cpu|reg_out[6]                                                                              ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.010     ; 6.250      ;
+; 13.775 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[5]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[4]                                                                              ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.008     ; 6.249      ;
+; 13.777 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[11] ; soc_top:u_soc|picorv32:u_cpu|reg_out[18]                                                                             ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.007     ; 6.248      ;
+; 13.782 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[5]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[3]                                                                              ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.011     ; 6.239      ;
+; 13.785 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[7]  ; soc_top:u_soc|picorv32:u_cpu|mem_rdata_q[16]                                                                         ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.002     ; 6.245      ;
+; 13.790 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[11] ; soc_top:u_soc|picorv32:u_cpu|reg_out[30]                                                                             ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.009     ; 6.233      ;
+; 13.799 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[5]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[16]                                                                             ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.009     ; 6.224      ;
+; 13.800 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[8]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[1]                                                                              ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.011     ; 6.221      ;
+; 13.804 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[6]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[20]                                                                             ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.011     ; 6.217      ;
+; 13.804 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[6]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[11]                                                                             ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.013     ; 6.215      ;
+; 13.805 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[7]  ; soc_top:u_soc|picorv32:u_cpu|reg_out[18]                                                                             ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.007     ; 6.220      ;
+; 13.806 ; soc_top:u_soc|picorv32:u_cpu|mem_addr[4]  ; soc_top:u_soc|picorv32:u_cpu|mem_rdata_q[28]                                                                         ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.010     ; 6.216      ;
++--------+-------------------------------------------+----------------------------------------------------------------------------------------------------------------------+--------------+-------------+--------------+------------+------------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Fast Model Hold: 'CLOCK_50'                                                                                                                                                                                                                                                                     ;
++-------+---------------------------------------------------------------------------------------------------------+---------------------------------------------------------------------------------------------------------+--------------+-------------+--------------+------------+------------+
+; Slack ; From Node                                                                                               ; To Node                                                                                                 ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++-------+---------------------------------------------------------------------------------------------------------+---------------------------------------------------------------------------------------------------------+--------------+-------------+--------------+------------+------------+
+; 0.215 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|busy           ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|busy           ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; soc_top:u_soc|picorv32:u_cpu|mem_rdata_q[10]                                                            ; soc_top:u_soc|picorv32:u_cpu|mem_rdata_q[10]                                                            ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; soc_top:u_soc|picorv32:u_cpu|mem_rdata_q[31]                                                            ; soc_top:u_soc|picorv32:u_cpu|mem_rdata_q[31]                                                            ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; soc_top:u_soc|picorv32:u_cpu|latched_stalu                                                              ; soc_top:u_soc|picorv32:u_cpu|latched_stalu                                                              ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; soc_top:u_soc|picorv32:u_cpu|mem_rdata_q[9]                                                             ; soc_top:u_soc|picorv32:u_cpu|mem_rdata_q[9]                                                             ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; soc_top:u_soc|gpio_mmio:u_gpio|out_reg[18]                                                              ; soc_top:u_soc|gpio_mmio:u_gpio|out_reg[18]                                                              ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; soc_top:u_soc|real_uart_mmio:u_uart|rx_bit_cnt[0]                                                       ; soc_top:u_soc|real_uart_mmio:u_uart|rx_bit_cnt[0]                                                       ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; soc_top:u_soc|real_uart_mmio:u_uart|rx_bit_cnt[1]                                                       ; soc_top:u_soc|real_uart_mmio:u_uart|rx_bit_cnt[1]                                                       ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; soc_top:u_soc|real_uart_mmio:u_uart|rx_bit_cnt[2]                                                       ; soc_top:u_soc|real_uart_mmio:u_uart|rx_bit_cnt[2]                                                       ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; soc_top:u_soc|real_uart_mmio:u_uart|rx_bit_cnt[3]                                                       ; soc_top:u_soc|real_uart_mmio:u_uart|rx_bit_cnt[3]                                                       ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; soc_top:u_soc|real_uart_mmio:u_uart|rx_busy                                                             ; soc_top:u_soc|real_uart_mmio:u_uart|rx_busy                                                             ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_len_r[3]  ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_len_r[3]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_len_r[7]  ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_len_r[7]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_len_r[5]    ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_len_r[5]    ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_len_r[5]  ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_len_r[5]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_len_r[4]    ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_len_r[4]    ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_len_r[4]  ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_len_r[4]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_len_r[7]    ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_len_r[7]    ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_len_r[3]    ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_len_r[3]    ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_len_r[6]  ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_len_r[6]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_len_r[6]    ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_len_r[6]    ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|offset[3]      ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|offset[3]      ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|offset[4]      ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|offset[4]      ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|offset[5]      ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|offset[5]      ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|offset[6]      ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|offset[6]      ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_len_r[0]    ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_len_r[0]    ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_len_r[0]  ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_len_r[0]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_len_r[2]    ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_len_r[2]    ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_len_r[2]  ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_len_r[2]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_len_r[1]  ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_len_r[1]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_len_r[1]    ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_len_r[1]    ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|round_cnt[0]   ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|round_cnt[0]   ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|round_cnt[1]   ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|round_cnt[1]   ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|round_cnt[2]   ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|round_cnt[2]   ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|round_cnt[3]   ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|round_cnt[3]   ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|perm_rounds[3] ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|perm_rounds[3] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_buf[130]    ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_buf[130]    ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_buf[194]    ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_buf[194]    ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_buf[2]      ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_buf[2]      ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_buf[66]     ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_buf[66]     ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|mode_r[1]      ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|mode_r[1]      ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; soc_top:u_soc|gpio_mmio:u_gpio|out_reg[15]                                                              ; soc_top:u_soc|gpio_mmio:u_gpio|out_reg[15]                                                              ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; soc_top:u_soc|ascon_mmio:u_ascon|key_reg[79]                                                            ; soc_top:u_soc|ascon_mmio:u_ascon|key_reg[79]                                                            ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; soc_top:u_soc|ascon_mmio:u_ascon|key_reg[111]                                                           ; soc_top:u_soc|ascon_mmio:u_ascon|key_reg[111]                                                           ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; soc_top:u_soc|ascon_mmio:u_ascon|key_reg[47]                                                            ; soc_top:u_soc|ascon_mmio:u_ascon|key_reg[47]                                                            ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; soc_top:u_soc|ascon_mmio:u_ascon|key_reg[15]                                                            ; soc_top:u_soc|ascon_mmio:u_ascon|key_reg[15]                                                            ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; soc_top:u_soc|ascon_mmio:u_ascon|ad_buf_reg[79]                                                         ; soc_top:u_soc|ascon_mmio:u_ascon|ad_buf_reg[79]                                                         ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; soc_top:u_soc|ascon_mmio:u_ascon|ad_buf_reg[47]                                                         ; soc_top:u_soc|ascon_mmio:u_ascon|ad_buf_reg[47]                                                         ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; soc_top:u_soc|ascon_mmio:u_ascon|ad_buf_reg[15]                                                         ; soc_top:u_soc|ascon_mmio:u_ascon|ad_buf_reg[15]                                                         ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; soc_top:u_soc|ascon_mmio:u_ascon|ad_buf_reg[111]                                                        ; soc_top:u_soc|ascon_mmio:u_ascon|ad_buf_reg[111]                                                        ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; soc_top:u_soc|ascon_mmio:u_ascon|ad_buf_reg[239]                                                        ; soc_top:u_soc|ascon_mmio:u_ascon|ad_buf_reg[239]                                                        ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; soc_top:u_soc|ascon_mmio:u_ascon|ad_buf_reg[207]                                                        ; soc_top:u_soc|ascon_mmio:u_ascon|ad_buf_reg[207]                                                        ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; soc_top:u_soc|ascon_mmio:u_ascon|ad_buf_reg[175]                                                        ; soc_top:u_soc|ascon_mmio:u_ascon|ad_buf_reg[175]                                                        ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; soc_top:u_soc|ascon_mmio:u_ascon|ad_buf_reg[143]                                                        ; soc_top:u_soc|ascon_mmio:u_ascon|ad_buf_reg[143]                                                        ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; soc_top:u_soc|ascon_mmio:u_ascon|data_in_reg[207]                                                       ; soc_top:u_soc|ascon_mmio:u_ascon|data_in_reg[207]                                                       ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; soc_top:u_soc|ascon_mmio:u_ascon|data_in_reg[143]                                                       ; soc_top:u_soc|ascon_mmio:u_ascon|data_in_reg[143]                                                       ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; soc_top:u_soc|ascon_mmio:u_ascon|data_in_reg[175]                                                       ; soc_top:u_soc|ascon_mmio:u_ascon|data_in_reg[175]                                                       ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; soc_top:u_soc|ascon_mmio:u_ascon|data_in_reg[239]                                                       ; soc_top:u_soc|ascon_mmio:u_ascon|data_in_reg[239]                                                       ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_buf[207]    ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_buf[207]    ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_buf[143]    ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_buf[143]    ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_buf[15]     ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_buf[15]     ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_buf[79]     ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_buf[79]     ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; soc_top:u_soc|ascon_mmio:u_ascon|data_in_reg[15]                                                        ; soc_top:u_soc|ascon_mmio:u_ascon|data_in_reg[15]                                                        ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_buf[15]   ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_buf[15]   ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; soc_top:u_soc|ascon_mmio:u_ascon|data_in_reg[79]                                                        ; soc_top:u_soc|ascon_mmio:u_ascon|data_in_reg[79]                                                        ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_buf[79]   ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_buf[79]   ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_buf[207]  ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_buf[207]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_buf[143]  ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_buf[143]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_buf[107]  ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_buf[107]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_buf[43]   ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_buf[43]   ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_buf[171]  ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_buf[171]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_buf[235]  ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_buf[235]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_buf[190]    ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_buf[190]    ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_buf[126]    ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_buf[126]    ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_buf[62]     ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_buf[62]     ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_buf[254]    ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_buf[254]    ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_buf[254]  ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_buf[254]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_buf[126]  ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_buf[126]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_buf[62]   ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_buf[62]   ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_buf[190]  ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_buf[190]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_buf[145]  ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_buf[145]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_buf[17]   ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_buf[17]   ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_buf[81]   ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_buf[81]   ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_buf[209]  ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_buf[209]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_buf[81]     ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_buf[81]     ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_buf[17]     ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_buf[17]     ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_buf[209]    ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_buf[209]    ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_buf[145]    ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_buf[145]    ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_buf[228]  ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_buf[228]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_buf[100]  ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_buf[100]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_buf[36]   ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_buf[36]   ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_buf[164]  ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|data_buf[164]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|xof_len_r[1]   ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|xof_len_r[1]   ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|xof_len_r[3]   ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|xof_len_r[3]   ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|out_rem[3]     ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|out_rem[3]     ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_buf[104]    ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_buf[104]    ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_buf[40]     ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_buf[40]     ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_buf[232]    ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_buf[232]    ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_buf[168]    ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|ad_buf[168]    ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|key_r[68]      ; soc_top:u_soc|ascon_mmio:u_ascon|ascon_top:u_ascon_top|ascon_core_full:u_ascon_core_full|key_r[68]      ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
++-------+---------------------------------------------------------------------------------------------------------+---------------------------------------------------------------------------------------------------------+--------------+-------------+--------------+------------+------------+
+
+
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Fast Model Minimum Pulse Width: 'CLOCK_50'                                                                                                                                                              ;
++-------+--------------+----------------+------------------+----------+------------+----------------------------------------------------------------------------------------------------------------------+
+; Slack ; Actual Width ; Required Width ; Type             ; Clock    ; Clock Edge ; Target                                                                                                               ;
++-------+--------------+----------------+------------------+----------+------------+----------------------------------------------------------------------------------------------------------------------+
+; 7.873 ; 10.000       ; 2.127          ; High Pulse Width ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_address_reg0 ;
+; 7.873 ; 10.000       ; 2.127          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_address_reg0 ;
+; 7.873 ; 10.000       ; 2.127          ; High Pulse Width ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_address_reg1 ;
+; 7.873 ; 10.000       ; 2.127          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_address_reg1 ;
+; 7.873 ; 10.000       ; 2.127          ; High Pulse Width ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_address_reg2 ;
+; 7.873 ; 10.000       ; 2.127          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_address_reg2 ;
+; 7.873 ; 10.000       ; 2.127          ; High Pulse Width ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_address_reg3 ;
+; 7.873 ; 10.000       ; 2.127          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_address_reg3 ;
+; 7.873 ; 10.000       ; 2.127          ; High Pulse Width ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_address_reg4 ;
+; 7.873 ; 10.000       ; 2.127          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_address_reg4 ;
+; 7.873 ; 10.000       ; 2.127          ; High Pulse Width ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg0  ;
+; 7.873 ; 10.000       ; 2.127          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg0  ;
+; 7.873 ; 10.000       ; 2.127          ; High Pulse Width ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg1  ;
+; 7.873 ; 10.000       ; 2.127          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg1  ;
+; 7.873 ; 10.000       ; 2.127          ; High Pulse Width ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg10 ;
+; 7.873 ; 10.000       ; 2.127          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg10 ;
+; 7.873 ; 10.000       ; 2.127          ; High Pulse Width ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg11 ;
+; 7.873 ; 10.000       ; 2.127          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg11 ;
+; 7.873 ; 10.000       ; 2.127          ; High Pulse Width ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg12 ;
+; 7.873 ; 10.000       ; 2.127          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg12 ;
+; 7.873 ; 10.000       ; 2.127          ; High Pulse Width ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg13 ;
+; 7.873 ; 10.000       ; 2.127          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg13 ;
+; 7.873 ; 10.000       ; 2.127          ; High Pulse Width ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg14 ;
+; 7.873 ; 10.000       ; 2.127          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg14 ;
+; 7.873 ; 10.000       ; 2.127          ; High Pulse Width ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg15 ;
+; 7.873 ; 10.000       ; 2.127          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg15 ;
+; 7.873 ; 10.000       ; 2.127          ; High Pulse Width ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg16 ;
+; 7.873 ; 10.000       ; 2.127          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg16 ;
+; 7.873 ; 10.000       ; 2.127          ; High Pulse Width ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg17 ;
+; 7.873 ; 10.000       ; 2.127          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg17 ;
+; 7.873 ; 10.000       ; 2.127          ; High Pulse Width ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg18 ;
+; 7.873 ; 10.000       ; 2.127          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg18 ;
+; 7.873 ; 10.000       ; 2.127          ; High Pulse Width ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg19 ;
+; 7.873 ; 10.000       ; 2.127          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg19 ;
+; 7.873 ; 10.000       ; 2.127          ; High Pulse Width ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg2  ;
+; 7.873 ; 10.000       ; 2.127          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg2  ;
+; 7.873 ; 10.000       ; 2.127          ; High Pulse Width ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg20 ;
+; 7.873 ; 10.000       ; 2.127          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg20 ;
+; 7.873 ; 10.000       ; 2.127          ; High Pulse Width ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg21 ;
+; 7.873 ; 10.000       ; 2.127          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg21 ;
+; 7.873 ; 10.000       ; 2.127          ; High Pulse Width ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg22 ;
+; 7.873 ; 10.000       ; 2.127          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg22 ;
+; 7.873 ; 10.000       ; 2.127          ; High Pulse Width ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg23 ;
+; 7.873 ; 10.000       ; 2.127          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg23 ;
+; 7.873 ; 10.000       ; 2.127          ; High Pulse Width ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg24 ;
+; 7.873 ; 10.000       ; 2.127          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg24 ;
+; 7.873 ; 10.000       ; 2.127          ; High Pulse Width ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg25 ;
+; 7.873 ; 10.000       ; 2.127          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg25 ;
+; 7.873 ; 10.000       ; 2.127          ; High Pulse Width ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg26 ;
+; 7.873 ; 10.000       ; 2.127          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg26 ;
+; 7.873 ; 10.000       ; 2.127          ; High Pulse Width ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg27 ;
+; 7.873 ; 10.000       ; 2.127          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg27 ;
+; 7.873 ; 10.000       ; 2.127          ; High Pulse Width ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg28 ;
+; 7.873 ; 10.000       ; 2.127          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg28 ;
+; 7.873 ; 10.000       ; 2.127          ; High Pulse Width ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg29 ;
+; 7.873 ; 10.000       ; 2.127          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg29 ;
+; 7.873 ; 10.000       ; 2.127          ; High Pulse Width ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg3  ;
+; 7.873 ; 10.000       ; 2.127          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg3  ;
+; 7.873 ; 10.000       ; 2.127          ; High Pulse Width ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg30 ;
+; 7.873 ; 10.000       ; 2.127          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg30 ;
+; 7.873 ; 10.000       ; 2.127          ; High Pulse Width ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg31 ;
+; 7.873 ; 10.000       ; 2.127          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg31 ;
+; 7.873 ; 10.000       ; 2.127          ; High Pulse Width ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg4  ;
+; 7.873 ; 10.000       ; 2.127          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg4  ;
+; 7.873 ; 10.000       ; 2.127          ; High Pulse Width ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg5  ;
+; 7.873 ; 10.000       ; 2.127          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg5  ;
+; 7.873 ; 10.000       ; 2.127          ; High Pulse Width ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg6  ;
+; 7.873 ; 10.000       ; 2.127          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg6  ;
+; 7.873 ; 10.000       ; 2.127          ; High Pulse Width ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg7  ;
+; 7.873 ; 10.000       ; 2.127          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg7  ;
+; 7.873 ; 10.000       ; 2.127          ; High Pulse Width ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg8  ;
+; 7.873 ; 10.000       ; 2.127          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg8  ;
+; 7.873 ; 10.000       ; 2.127          ; High Pulse Width ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg9  ;
+; 7.873 ; 10.000       ; 2.127          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_datain_reg9  ;
+; 7.873 ; 10.000       ; 2.127          ; High Pulse Width ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_memory_reg0  ;
+; 7.873 ; 10.000       ; 2.127          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_memory_reg0  ;
+; 7.873 ; 10.000       ; 2.127          ; High Pulse Width ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_we_reg       ;
+; 7.873 ; 10.000       ; 2.127          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~porta_we_reg       ;
+; 7.873 ; 10.000       ; 2.127          ; High Pulse Width ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~portb_address_reg0 ;
+; 7.873 ; 10.000       ; 2.127          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~portb_address_reg0 ;
+; 7.873 ; 10.000       ; 2.127          ; High Pulse Width ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~portb_address_reg1 ;
+; 7.873 ; 10.000       ; 2.127          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~portb_address_reg1 ;
+; 7.873 ; 10.000       ; 2.127          ; High Pulse Width ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~portb_address_reg2 ;
+; 7.873 ; 10.000       ; 2.127          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~portb_address_reg2 ;
+; 7.873 ; 10.000       ; 2.127          ; High Pulse Width ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~portb_address_reg3 ;
+; 7.873 ; 10.000       ; 2.127          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~portb_address_reg3 ;
+; 7.873 ; 10.000       ; 2.127          ; High Pulse Width ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~portb_address_reg4 ;
+; 7.873 ; 10.000       ; 2.127          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a0~portb_address_reg4 ;
+; 7.873 ; 10.000       ; 2.127          ; High Pulse Width ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a10~porta_memory_reg0 ;
+; 7.873 ; 10.000       ; 2.127          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a10~porta_memory_reg0 ;
+; 7.873 ; 10.000       ; 2.127          ; High Pulse Width ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a11~porta_memory_reg0 ;
+; 7.873 ; 10.000       ; 2.127          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a11~porta_memory_reg0 ;
+; 7.873 ; 10.000       ; 2.127          ; High Pulse Width ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a12~porta_memory_reg0 ;
+; 7.873 ; 10.000       ; 2.127          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a12~porta_memory_reg0 ;
+; 7.873 ; 10.000       ; 2.127          ; High Pulse Width ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a13~porta_memory_reg0 ;
+; 7.873 ; 10.000       ; 2.127          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a13~porta_memory_reg0 ;
+; 7.873 ; 10.000       ; 2.127          ; High Pulse Width ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a14~porta_memory_reg0 ;
+; 7.873 ; 10.000       ; 2.127          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a14~porta_memory_reg0 ;
+; 7.873 ; 10.000       ; 2.127          ; High Pulse Width ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a15~porta_memory_reg0 ;
+; 7.873 ; 10.000       ; 2.127          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; soc_top:u_soc|picorv32:u_cpu|altsyncram:cpuregs_rtl_0|altsyncram_bnd1:auto_generated|ram_block1a15~porta_memory_reg0 ;
++-------+--------------+----------------+------------------+----------+------------+----------------------------------------------------------------------------------------------------------------------+
+
+
+-------------------------------
+; Fast Model Datasheet Report ;
+-------------------------------
+Nothing to report.
+
+
++-----------------------------------------------------------------------------+
+; Multicorner Timing Analysis Summary                                         ;
++------------------+-------+-------+----------+---------+---------------------+
+; Clock            ; Setup ; Hold  ; Recovery ; Removal ; Minimum Pulse Width ;
++------------------+-------+-------+----------+---------+---------------------+
+; Worst-case Slack ; 4.817 ; 0.215 ; N/A      ; N/A     ; 7.873               ;
+;  CLOCK_50        ; 4.817 ; 0.215 ; N/A      ; N/A     ; 7.873               ;
+; Design-wide TNS  ; 0.0   ; 0.0   ; 0.0      ; 0.0     ; 0.0                 ;
+;  CLOCK_50        ; 0.000 ; 0.000 ; N/A      ; N/A     ; 0.000               ;
++------------------+-------+-------+----------+---------+---------------------+
+
+
++-------------------------------------------------------------------+
+; Setup Transfers                                                   ;
++------------+----------+----------+----------+----------+----------+
+; From Clock ; To Clock ; RR Paths ; FR Paths ; RF Paths ; FF Paths ;
++------------+----------+----------+----------+----------+----------+
+; CLOCK_50   ; CLOCK_50 ; 480344   ; 0        ; 0        ; 0        ;
++------------+----------+----------+----------+----------+----------+
+Entries labeled "false path" only account for clock-to-clock false paths and not path-based false paths. As a result, actual path counts may be lower than reported.
+
+
++-------------------------------------------------------------------+
+; Hold Transfers                                                    ;
++------------+----------+----------+----------+----------+----------+
+; From Clock ; To Clock ; RR Paths ; FR Paths ; RF Paths ; FF Paths ;
++------------+----------+----------+----------+----------+----------+
+; CLOCK_50   ; CLOCK_50 ; 480344   ; 0        ; 0        ; 0        ;
++------------+----------+----------+----------+----------+----------+
+Entries labeled "false path" only account for clock-to-clock false paths and not path-based false paths. As a result, actual path counts may be lower than reported.
+
+
+---------------
+; Report TCCS ;
+---------------
+No dedicated SERDES Transmitter circuitry present in device or used in design
+
+
+---------------
+; Report RSKM ;
+---------------
+No dedicated SERDES Receiver circuitry present in device or used in design
+
+
++------------------------------------------------+
+; Unconstrained Paths                            ;
++---------------------------------+-------+------+
+; Property                        ; Setup ; Hold ;
++---------------------------------+-------+------+
+; Illegal Clocks                  ; 0     ; 0    ;
+; Unconstrained Clocks            ; 0     ; 0    ;
+; Unconstrained Input Ports       ; 0     ; 0    ;
+; Unconstrained Input Port Paths  ; 0     ; 0    ;
+; Unconstrained Output Ports      ; 0     ; 0    ;
+; Unconstrained Output Port Paths ; 0     ; 0    ;
++---------------------------------+-------+------+
+
+
++------------------------------------+
+; TimeQuest Timing Analyzer Messages ;
++------------------------------------+
+Info: *******************************************************************
+Info: Running Quartus II 64-Bit TimeQuest Timing Analyzer
+    Info: Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Web Edition
+    Info: Processing started: Thu Jun 11 16:15:11 2026
+Info: Command: quartus_sta picorv32_ascon_de2 -c picorv32_ascon_de2
+Info: qsta_default_script.tcl version: #1
+Warning (20028): Parallel compilation is not licensed and has been disabled
+Info (332104): Reading SDC File: 'de2_board.sdc'
+Warning (332153): Family doesn't support jitter analysis.
+Info: Found TIMEQUEST_REPORT_SCRIPT_INCLUDE_DEFAULT_ANALYSIS = ON
+Info: Analyzing Slow Model
+Info (332146): Worst-case setup slack is 4.817
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):     4.817         0.000 CLOCK_50 
+Info (332146): Worst-case hold slack is 0.391
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):     0.391         0.000 CLOCK_50 
+Info (332140): No Recovery paths to report
+Info (332140): No Removal paths to report
+Info (332146): Worst-case minimum pulse width slack is 7.873
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):     7.873         0.000 CLOCK_50 
+Info (332001): The selected device family is not supported by the report_metastability command.
+Info: Analyzing Fast Model
+Info (332146): Worst-case setup slack is 13.237
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):    13.237         0.000 CLOCK_50 
+Info (332146): Worst-case hold slack is 0.215
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):     0.215         0.000 CLOCK_50 
+Info (332140): No Recovery paths to report
+Info (332140): No Removal paths to report
+Info (332146): Worst-case minimum pulse width slack is 7.873
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):     7.873         0.000 CLOCK_50 
+Info (332001): The selected device family is not supported by the report_metastability command.
+Info (332101): Design is fully constrained for setup requirements
+Info (332101): Design is fully constrained for hold requirements
+Info: Quartus II 64-Bit TimeQuest Timing Analyzer was successful. 0 errors, 2 warnings
+    Info: Peak virtual memory: 4676 megabytes
+    Info: Processing ended: Thu Jun 11 16:15:13 2026
+    Info: Elapsed time: 00:00:02
+    Info: Total CPU time (on all processors): 00:00:02
+
+

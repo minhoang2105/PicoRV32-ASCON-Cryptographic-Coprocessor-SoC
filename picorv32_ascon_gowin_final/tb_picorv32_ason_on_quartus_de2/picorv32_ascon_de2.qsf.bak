@@ -1,0 +1,141 @@
+# ============================================================
+# picorv32_ascon_de2.qsf
+# Quartus II Settings File
+# Device: Altera DE2 – Cyclone II EP2C35F672C6
+# Top-Level Entity: soc_top_de2
+#
+# Chứa:
+#   - Device settings
+#   - Source file list (tất cả RTL + TB)
+#   - EDA Tool Settings (ModelSim link)
+#   - Pin assignments DE2
+# ============================================================
+
+# ─── Device ────────────────────────────────────────────────────────────────────
+set_global_assignment -name FAMILY "Cyclone II"
+set_global_assignment -name DEVICE EP2C35F672C6
+set_global_assignment -name TOP_LEVEL_ENTITY soc_top_de2
+set_global_assignment -name ORIGINAL_QUARTUS_VERSION 13.0
+set_global_assignment -name PROJECT_CREATION_TIME_DATE 2026/06/11
+
+# ─── RTL Source Files ──────────────────────────────────────────────────────────
+# Đường dẫn tương đối từ thư mục project (tb_picorv32_ason_on_quartus_de2/)
+# Tất cả RTL nằm ở thư mục cha: ../
+
+# ASCON Core (compile ascon_top.v chứa tất cả sub-modules)
+set_global_assignment -name VERILOG_FILE ../ascon_top.v
+
+# ASCON MMIO Wrapper
+set_global_assignment -name VERILOG_FILE ../ascon_mmio.v
+
+# Peripherals
+set_global_assignment -name VERILOG_FILE ../gpio_mmio.v
+set_global_assignment -name VERILOG_FILE ../real_uart_mmio.v
+
+# Memory
+set_global_assignment -name VERILOG_FILE ../soc_rom.v
+set_global_assignment -name VERILOG_FILE ../soc_ram.v
+
+# PicoRV32 CPU
+set_global_assignment -name VERILOG_FILE ../picorv32.v
+
+# SoC Top (chứa address decoder + peripheral connections)
+set_global_assignment -name VERILOG_FILE ../soc_top.v
+
+# DE2 Board Wrapper (Top-Level Entity)
+set_global_assignment -name VERILOG_FILE soc_top_de2.v
+
+# ─── EDA Tool Settings → ModelSim ──────────────────────────────────────────────
+# Đây là phần quan trọng nhất để link Quartus sang ModelSim!
+set_global_assignment -name EDA_SIMULATION_TOOL "ModelSim-Altera (VHDL)"
+set_global_assignment -name EDA_OUTPUT_DATA_FORMAT VHDL -section_id eda_simulation
+set_global_assignment -name EDA_GENERATE_FUNCTIONAL_NETLIST OFF -section_id eda_simulation
+set_global_assignment -name EDA_TIME_SCALE "1 ns" -section_id eda_simulation
+set_global_assignment -name EDA_TEST_BENCH_ENABLE_STATUS TEST_BENCH_MODE -section_id eda_simulation
+set_global_assignment -name EDA_NATIVELINK_SIMULATION_TEST_BENCH tb_soc_de2 -section_id eda_simulation
+
+# Testbench configuration
+set_global_assignment -name EDA_TEST_BENCH_NAME tb_soc_de2 -section_id eda_simulation
+set_global_assignment -name EDA_DESIGN_INSTANCE_NAME u_dut -section_id tb_soc_de2
+set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME tb_soc_de2 -section_id tb_soc_de2
+
+# ─── Timing / SDC ──────────────────────────────────────────────────────────────
+set_global_assignment -name SDC_FILE de2_board.sdc
+
+# ─── Compiler Settings ─────────────────────────────────────────────────────────
+set_global_assignment -name VERILOG_INPUT_VERSION VERILOG_2001
+set_global_assignment -name ENABLE_SIGNALTAP OFF
+set_global_assignment -name USE_SIGNALTAP_FILE OFF
+
+# Smart compilation: tránh compile lại khi file không đổi
+set_global_assignment -name SMART_RECOMPILE ON
+
+# Suppress benign warnings từ picorv32.v
+set_global_assignment -name MESSAGE_DISABLE 10036
+set_global_assignment -name MESSAGE_DISABLE 13410
+
+# ─── Pin Assignments – DE2 (Cyclone II EP2C35F672C6) ──────────────────────────
+# CLOCK
+set_location_assignment PIN_N2 -to CLOCK_50
+
+# Reset buttons KEY[3:0] (active-low push buttons)
+set_location_assignment PIN_G26 -to KEY[0]
+set_location_assignment PIN_N23 -to KEY[1]
+set_location_assignment PIN_P23 -to KEY[2]
+set_location_assignment PIN_W26 -to KEY[3]
+
+# UART (USB-Serial onboard DE2)
+# PIN_C14 is RESERVED on EP2C35F672C6 (GXBR transceiver pin) → use PIN_C13 for RXD
+set_location_assignment PIN_D14 -to UART_TXD
+set_location_assignment PIN_C13 -to UART_RXD
+
+# Green LEDs LEDG[8:0]
+set_location_assignment PIN_AE22 -to LEDG[0]
+set_location_assignment PIN_AF22 -to LEDG[1]
+set_location_assignment PIN_W19 -to LEDG[2]
+set_location_assignment PIN_V18 -to LEDG[3]
+set_location_assignment PIN_U18 -to LEDG[4]
+set_location_assignment PIN_U17 -to LEDG[5]
+set_location_assignment PIN_AA20 -to LEDG[6]
+set_location_assignment PIN_Y18 -to LEDG[7]
+set_location_assignment PIN_Y12 -to LEDG[8]
+
+# Red LEDs LEDR[17:0]
+set_location_assignment PIN_AE23 -to LEDR[0]
+set_location_assignment PIN_AF23 -to LEDR[1]
+set_location_assignment PIN_AB21 -to LEDR[2]
+set_location_assignment PIN_AC22 -to LEDR[3]
+set_location_assignment PIN_AD22 -to LEDR[4]
+set_location_assignment PIN_AD23 -to LEDR[5]
+set_location_assignment PIN_AD21 -to LEDR[6]
+set_location_assignment PIN_AC21 -to LEDR[7]
+set_location_assignment PIN_AA14 -to LEDR[8]
+set_location_assignment PIN_Y13 -to LEDR[9]
+set_location_assignment PIN_AA13 -to LEDR[10]
+set_location_assignment PIN_AC14 -to LEDR[11]
+set_location_assignment PIN_AD15 -to LEDR[12]
+set_location_assignment PIN_AE15 -to LEDR[13]
+set_location_assignment PIN_AF13 -to LEDR[14]
+set_location_assignment PIN_AE13 -to LEDR[15]
+set_location_assignment PIN_AE12 -to LEDR[16]
+set_location_assignment PIN_AD12 -to LEDR[17]
+
+# IO Standards
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to CLOCK_50
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to KEY[0]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to KEY[1]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to KEY[2]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to KEY[3]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to UART_TXD
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to UART_RXD
+
+set_global_assignment -name LAST_QUARTUS_VERSION "13.0 SP1"
+set_global_assignment -name EDA_TEST_BENCH_FILE tb_soc_de2.v -section_id tb_soc_de2
+set_global_assignment -name MIN_CORE_JUNCTION_TEMP 0
+set_global_assignment -name MAX_CORE_JUNCTION_TEMP 85
+set_global_assignment -name POWER_PRESET_COOLING_SOLUTION "23 MM HEAT SINK WITH 200 LFPM AIRFLOW"
+set_global_assignment -name POWER_BOARD_THERMAL_MODEL "NONE (CONSERVATIVE)"
+set_global_assignment -name PARTITION_NETLIST_TYPE SOURCE -section_id Top
+set_global_assignment -name PARTITION_FITTER_PRESERVATION_LEVEL PLACEMENT_AND_ROUTING -section_id Top
+set_global_assignment -name PARTITION_COLOR 16764057 -section_id Top
+set_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -section_id Top

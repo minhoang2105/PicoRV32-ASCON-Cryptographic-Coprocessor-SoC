@@ -1,0 +1,24 @@
+# Gowin IDE intermediates (Keep PnR bitstreams but ignore temp/synth files)
+**/impl/gwsynthesis/
+**/impl/temp/
+**/*.db
+**/*.prj.user
+**/*_syn.prj
+
+# ModelSim simulation temporary files & logs
+**/work/
+**/*.wlf
+**/transcript
+**/vsim.wlf
+**/uart_output.log
+**/*.vcd
+
+# Firmware build intermediates (Keep firmware.hex because ROM loader reads it)
+**/firmware/*.o
+**/firmware/*.elf
+**/firmware/*.bin
+**/firmware/*.dump
+
+# OS files
+.DS_Store
+Thumbs.db

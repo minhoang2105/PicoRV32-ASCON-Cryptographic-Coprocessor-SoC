@@ -1,0 +1,29 @@
+Reading netlist file: "D:\DoAnTotNghiep\picorv32_ascon_gowin_final\picorv32_ascon_gowin_final\impl\gwsynthesis\picorv32_ascon_gowin_final.vg"
+Parsing netlist file "D:\DoAnTotNghiep\picorv32_ascon_gowin_final\picorv32_ascon_gowin_final\impl\gwsynthesis\picorv32_ascon_gowin_final.vg" completed
+Processing netlist completed
+Reading constraint file: "D:\DoAnTotNghiep\picorv32_ascon_gowin_final\picorv32_ascon_gowin_final\acg525_board.cst"
+Physical Constraint parsed completed
+Running placement......
+[10%] Placement Phase 0 completed
+[20%] Placement Phase 1 completed
+[30%] Placement Phase 2 completed
+[50%] Placement Phase 3 completed
+Running routing......
+[60%] Routing Phase 0 completed
+[70%] Routing Phase 1 completed
+[80%] Routing Phase 2 completed
+[90%] Routing Phase 3 completed
+Running timing analysis......
+[95%] Timing analysis completed
+Placement and routing completed
+Bitstream generation in progress......
+Bitstream generation completed
+Running power analysis......
+[100%] Power analysis completed
+Generate file "D:\DoAnTotNghiep\picorv32_ascon_gowin_final\picorv32_ascon_gowin_final\impl\pnr\picorv32_ascon_gowin_final.power.html" completed
+Generate file "D:\DoAnTotNghiep\picorv32_ascon_gowin_final\picorv32_ascon_gowin_final\impl\pnr\picorv32_ascon_gowin_final.pin.html" completed
+Generate file "D:\DoAnTotNghiep\picorv32_ascon_gowin_final\picorv32_ascon_gowin_final\impl\pnr\picorv32_ascon_gowin_final.rpt.html" completed
+Generate file "D:\DoAnTotNghiep\picorv32_ascon_gowin_final\picorv32_ascon_gowin_final\impl\pnr\picorv32_ascon_gowin_final.rpt.txt" completed
+Generate file "D:\DoAnTotNghiep\picorv32_ascon_gowin_final\picorv32_ascon_gowin_final\impl\pnr\picorv32_ascon_gowin_final.tr.html" completed
+Wed Jun 24 22:34:17 2026
+

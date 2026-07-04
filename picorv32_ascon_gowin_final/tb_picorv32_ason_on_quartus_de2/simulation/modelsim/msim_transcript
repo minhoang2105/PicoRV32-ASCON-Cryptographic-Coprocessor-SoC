@@ -1,0 +1,90 @@
+# Reading C:/altera/13.0sp1/modelsim_ase/tcl/vsim/pref.tcl 
+# do picorv32_ascon_de2_run_msim_rtl_verilog.do 
+# if {[file exists rtl_work]} {
+# 	vdel -lib rtl_work -all
+# }
+# vlib rtl_work
+# vmap work rtl_work
+# Copying C:\altera\13.0sp1\modelsim_ase\win32aloem/../modelsim.ini to modelsim.ini
+# Modifying modelsim.ini
+# ** Warning: Copied C:\altera\13.0sp1\modelsim_ase\win32aloem/../modelsim.ini to modelsim.ini.
+#          Updated modelsim.ini.
+# 
+# vlog -vlog01compat -work work +incdir+D:/DoAnTotNghiep/picorv32_ascon_gowin_final/picorv32_ascon_gowin_final {D:/DoAnTotNghiep/picorv32_ascon_gowin_final/picorv32_ascon_gowin_final/ascon_top.v}
+# Model Technology ModelSim ALTERA vlog 10.1d Compiler 2012.11 Nov  2 2012
+# -- Compiling module ascon_round
+# -- Compiling module ascon_core_full
+# -- Compiling module ascon_top
+# 
+# Top level modules:
+# 	ascon_top
+# vlog -vlog01compat -work work +incdir+D:/DoAnTotNghiep/picorv32_ascon_gowin_final/picorv32_ascon_gowin_final {D:/DoAnTotNghiep/picorv32_ascon_gowin_final/picorv32_ascon_gowin_final/ascon_mmio.v}
+# Model Technology ModelSim ALTERA vlog 10.1d Compiler 2012.11 Nov  2 2012
+# -- Compiling module ascon_mmio
+# 
+# Top level modules:
+# 	ascon_mmio
+# vlog -vlog01compat -work work +incdir+D:/DoAnTotNghiep/picorv32_ascon_gowin_final/picorv32_ascon_gowin_final {D:/DoAnTotNghiep/picorv32_ascon_gowin_final/picorv32_ascon_gowin_final/gpio_mmio.v}
+# Model Technology ModelSim ALTERA vlog 10.1d Compiler 2012.11 Nov  2 2012
+# -- Compiling module gpio_mmio
+# 
+# Top level modules:
+# 	gpio_mmio
+# vlog -vlog01compat -work work +incdir+D:/DoAnTotNghiep/picorv32_ascon_gowin_final/picorv32_ascon_gowin_final {D:/DoAnTotNghiep/picorv32_ascon_gowin_final/picorv32_ascon_gowin_final/real_uart_mmio.v}
+# Model Technology ModelSim ALTERA vlog 10.1d Compiler 2012.11 Nov  2 2012
+# -- Compiling module real_uart_mmio
+# 
+# Top level modules:
+# 	real_uart_mmio
+# vlog -vlog01compat -work work +incdir+D:/DoAnTotNghiep/picorv32_ascon_gowin_final/picorv32_ascon_gowin_final {D:/DoAnTotNghiep/picorv32_ascon_gowin_final/picorv32_ascon_gowin_final/soc_rom.v}
+# Model Technology ModelSim ALTERA vlog 10.1d Compiler 2012.11 Nov  2 2012
+# -- Compiling module soc_rom
+# 
+# Top level modules:
+# 	soc_rom
+# vlog -vlog01compat -work work +incdir+D:/DoAnTotNghiep/picorv32_ascon_gowin_final/picorv32_ascon_gowin_final {D:/DoAnTotNghiep/picorv32_ascon_gowin_final/picorv32_ascon_gowin_final/soc_ram.v}
+# Model Technology ModelSim ALTERA vlog 10.1d Compiler 2012.11 Nov  2 2012
+# -- Compiling module soc_ram
+# 
+# Top level modules:
+# 	soc_ram
+# vlog -vlog01compat -work work +incdir+D:/DoAnTotNghiep/picorv32_ascon_gowin_final/picorv32_ascon_gowin_final {D:/DoAnTotNghiep/picorv32_ascon_gowin_final/picorv32_ascon_gowin_final/picorv32.v}
+# Model Technology ModelSim ALTERA vlog 10.1d Compiler 2012.11 Nov  2 2012
+# -- Compiling module picorv32
+# -- Compiling module picorv32_regs
+# -- Compiling module picorv32_pcpi_mul
+# -- Compiling module picorv32_pcpi_fast_mul
+# -- Compiling module picorv32_pcpi_div
+# -- Compiling module picorv32_axi
+# -- Compiling module picorv32_axi_adapter
+# -- Compiling module picorv32_wb
+# 
+# Top level modules:
+# 	picorv32_regs
+# 	picorv32_axi
+# 	picorv32_wb
+# vlog -vlog01compat -work work +incdir+D:/DoAnTotNghiep/picorv32_ascon_gowin_final/picorv32_ascon_gowin_final {D:/DoAnTotNghiep/picorv32_ascon_gowin_final/picorv32_ascon_gowin_final/soc_top.v}
+# Model Technology ModelSim ALTERA vlog 10.1d Compiler 2012.11 Nov  2 2012
+# -- Compiling module soc_top
+# 
+# Top level modules:
+# 	soc_top
+# vlog -vlog01compat -work work +incdir+D:/DoAnTotNghiep/picorv32_ascon_gowin_final/picorv32_ascon_gowin_final/tb_picorv32_ason_on_quartus_de2 {D:/DoAnTotNghiep/picorv32_ascon_gowin_final/picorv32_ascon_gowin_final/tb_picorv32_ason_on_quartus_de2/soc_top_de2.v}
+# Model Technology ModelSim ALTERA vlog 10.1d Compiler 2012.11 Nov  2 2012
+# -- Compiling module soc_top_de2
+# 
+# Top level modules:
+# 	soc_top_de2
+# 
+# vlog -vlog01compat -work work +incdir+D:/DoAnTotNghiep/picorv32_ascon_gowin_final/picorv32_ascon_gowin_final/tb_picorv32_ason_on_quartus_de2 {D:/DoAnTotNghiep/picorv32_ascon_gowin_final/picorv32_ascon_gowin_final/tb_picorv32_ason_on_quartus_de2/tb_soc_de2.v}
+# Model Technology ModelSim ALTERA vlog 10.1d Compiler 2012.11 Nov  2 2012
+# -- Compiling module tb_soc_de2
+# ** Error: D:/DoAnTotNghiep/picorv32_ascon_gowin_final/picorv32_ascon_gowin_final/tb_picorv32_ason_on_quartus_de2/tb_soc_de2.v(173): (vlog-2730) Undefined variable: 'join_any'.
+# 
+# ** Error: D:/DoAnTotNghiep/picorv32_ascon_gowin_final/picorv32_ascon_gowin_final/tb_picorv32_ason_on_quartus_de2/tb_soc_de2.v(173): near "disable": syntax error, unexpected disable
+# ** Error: D:/DoAnTotNghiep/picorv32_ascon_gowin_final/picorv32_ascon_gowin_final/tb_picorv32_ason_on_quartus_de2/tb_soc_de2.v(192): near "end": syntax error, unexpected end, expecting join or join_any or join_none
+# ** Error: C:/altera/13.0sp1/modelsim_ase/win32aloem/vlog failed.
+# Error in macro ./picorv32_ascon_de2_run_msim_rtl_verilog.do line 18
+# C:/altera/13.0sp1/modelsim_ase/win32aloem/vlog failed.
+#     while executing
+# "vlog -vlog01compat -work work +incdir+D:/DoAnTotNghiep/picorv32_ascon_gowin_final/picorv32_ascon_gowin_final/tb_picorv32_ason_on_quartus_de2 {D:/DoAnT..."

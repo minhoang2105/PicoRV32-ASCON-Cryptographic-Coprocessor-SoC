@@ -1,0 +1,7 @@
+# Quartus II Tcl project file
+# picorv32_ascon_de2.qpf
+# Quartus II version: 13.0 / 13.1 (tương thích DE2 Cyclone II)
+
+QUARTUS_VERSION = "13.0"
+DATE = "2026/06/11"
+PROJECT_REVISION = "picorv32_ascon_de2"

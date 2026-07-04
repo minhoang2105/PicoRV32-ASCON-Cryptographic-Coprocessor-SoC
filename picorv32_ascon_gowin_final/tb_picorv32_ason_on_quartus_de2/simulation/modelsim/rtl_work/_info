@@ -1,0 +1,365 @@
+m255
+K3
+13
+cModel Technology
+Z0 dD:\DoAnTotNghiep\picorv32_ascon_gowin_final\picorv32_ascon_gowin_final\tb_picorv32_ason_on_quartus_de2\simulation\modelsim
+vascon_core_full
+If;hJONdG=V1T=B^^>;k1f1
+V:nidazaYM8R[jAK]De0513
+Z1 dD:\DoAnTotNghiep\picorv32_ascon_gowin_final\picorv32_ascon_gowin_final\tb_picorv32_ason_on_quartus_de2\simulation\modelsim
+Z2 w1781109062
+Z3 8D:/DoAnTotNghiep/picorv32_ascon_gowin_final/picorv32_ascon_gowin_final/ascon_top.v
+Z4 FD:/DoAnTotNghiep/picorv32_ascon_gowin_final/picorv32_ascon_gowin_final/ascon_top.v
+L0 112
+Z5 OV;L;10.1d;51
+r1
+31
+Z6 !s108 1782033169.701000
+Z7 !s107 D:/DoAnTotNghiep/picorv32_ascon_gowin_final/picorv32_ascon_gowin_final/ascon_top.v|
+Z8 !s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+D:/DoAnTotNghiep/picorv32_ascon_gowin_final/picorv32_ascon_gowin_final|D:/DoAnTotNghiep/picorv32_ascon_gowin_final/picorv32_ascon_gowin_final/ascon_top.v|
+Z9 o-vlog01compat -work work -O0
+Z10 !s92 -vlog01compat -work work +incdir+D:/DoAnTotNghiep/picorv32_ascon_gowin_final/picorv32_ascon_gowin_final -O0
+!i10b 1
+!s100 :?JZT``K]k?;AcgKJ;Z9P3
+!s85 0
+!s101 -O0
+vascon_mmio
+II4gkYz?hR;<aL]6XiC><[1
+VbgkdPVb2T`nF;CJ]BOFj_0
+R1
+R2
+8D:/DoAnTotNghiep/picorv32_ascon_gowin_final/picorv32_ascon_gowin_final/ascon_mmio.v
+FD:/DoAnTotNghiep/picorv32_ascon_gowin_final/picorv32_ascon_gowin_final/ascon_mmio.v
+L0 32
+R5
+r1
+31
+R9
+R10
+!i10b 1
+!s100 6LC>eEPG_j@O=3nG9g7ZY0
+!s85 0
+!s108 1782033169.828000
+!s107 D:/DoAnTotNghiep/picorv32_ascon_gowin_final/picorv32_ascon_gowin_final/ascon_mmio.v|
+!s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+D:/DoAnTotNghiep/picorv32_ascon_gowin_final/picorv32_ascon_gowin_final|D:/DoAnTotNghiep/picorv32_ascon_gowin_final/picorv32_ascon_gowin_final/ascon_mmio.v|
+!s101 -O0
+vascon_round
+Izdl]mmm`_9n]3B8[g2NUd3
+V5cIP1JiUJ^>6ecgVU_PKc0
+R1
+R2
+R3
+R4
+L0 31
+R5
+r1
+31
+R6
+R7
+R8
+R9
+R10
+!i10b 1
+!s100 k_cFSH4m7W__9oHo:Fa>e1
+!s85 0
+!s101 -O0
+vascon_top
+IS9e5[X[iU`jfZEAP5CklY3
+VZ:S^hEehkAI5D4nOCW`Wd2
+R1
+R2
+R3
+R4
+L0 555
+R5
+r1
+31
+R6
+R7
+R8
+R9
+R10
+!i10b 1
+!s100 4k]d3=SEGSA[HJC333]G^1
+!s85 0
+!s101 -O0
+vgpio_mmio
+I8iTli1b05cEkWSFKX?oY93
+VK0Umj5K:n8Q?;m[lgjd7o1
+R1
+R2
+8D:/DoAnTotNghiep/picorv32_ascon_gowin_final/picorv32_ascon_gowin_final/gpio_mmio.v
+FD:/DoAnTotNghiep/picorv32_ascon_gowin_final/picorv32_ascon_gowin_final/gpio_mmio.v
+L0 2
+R5
+r1
+31
+R9
+R10
+!i10b 1
+!s100 Q=LiE6JWYYX<cM<c^k50M2
+!s85 0
+!s108 1782033169.878000
+!s107 D:/DoAnTotNghiep/picorv32_ascon_gowin_final/picorv32_ascon_gowin_final/gpio_mmio.v|
+!s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+D:/DoAnTotNghiep/picorv32_ascon_gowin_final/picorv32_ascon_gowin_final|D:/DoAnTotNghiep/picorv32_ascon_gowin_final/picorv32_ascon_gowin_final/gpio_mmio.v|
+!s101 -O0
+vpicorv32
+IQaLTz9WWRFL?AlTPB6UiJ1
+V5d4Kz5eDLh6[Rhe1lSHY=1
+R1
+R2
+Z11 8D:/DoAnTotNghiep/picorv32_ascon_gowin_final/picorv32_ascon_gowin_final/picorv32.v
+Z12 FD:/DoAnTotNghiep/picorv32_ascon_gowin_final/picorv32_ascon_gowin_final/picorv32.v
+L0 62
+R5
+r1
+31
+Z13 !s108 1782033170.135000
+Z14 !s107 D:/DoAnTotNghiep/picorv32_ascon_gowin_final/picorv32_ascon_gowin_final/picorv32.v|
+Z15 !s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+D:/DoAnTotNghiep/picorv32_ascon_gowin_final/picorv32_ascon_gowin_final|D:/DoAnTotNghiep/picorv32_ascon_gowin_final/picorv32_ascon_gowin_final/picorv32.v|
+R9
+R10
+!i10b 1
+!s100 N>Ql4m^<BDjBDcRiTX`CA3
+!s85 0
+!s101 -O0
+vpicorv32_axi
+IOFTCHZO6hhVlK<cn;nzmi0
+V]e6lc_e6KEMIjaMb1I_i>1
+R1
+R2
+R11
+R12
+L0 2517
+R5
+r1
+31
+R13
+R14
+R15
+R9
+R10
+!i10b 1
+!s100 SR2G[z3i@MN0gIlM=iW1L1
+!s85 0
+!s101 -O0
+vpicorv32_axi_adapter
+IUDTg0Cg[E5eGIl9QKfSYD1
+V2]nAeUmS44<ZC0^nc;M:j2
+R1
+R2
+R11
+R12
+L0 2731
+R5
+r1
+31
+R13
+R14
+R15
+R9
+R10
+!i10b 1
+!s100 Xff@Dd2[[nabfL[mZ8M0B2
+!s85 0
+!s101 -O0
+vpicorv32_pcpi_div
+IXSiG^z0gl?X19m0C4=l>=2
+VL7bUXRXJk4ENl@V=S5H<`0
+R1
+R2
+R11
+R12
+L0 2420
+R5
+r1
+31
+R13
+R14
+R15
+R9
+R10
+!i10b 1
+!s100 :In5<R9O<V@a_6IGLhJ3K3
+!s85 0
+!s101 -O0
+vpicorv32_pcpi_fast_mul
+IPRGWY`K<86ik4>44:=VhW3
+VW?khI_oo^>DWDYQF:lMON0
+R1
+R2
+R11
+R12
+L0 2318
+R5
+r1
+31
+R13
+R14
+R15
+R9
+R10
+!i10b 1
+!s100 fgTS>WFJ:DHzfYj5:jjzi2
+!s85 0
+!s101 -O0
+vpicorv32_pcpi_mul
+IU0J74N_C3[OGR_3RV3c?j0
+VLzcEUchHZfkkCM4`5H8Dg3
+R1
+R2
+R11
+R12
+L0 2197
+R5
+r1
+31
+R13
+R14
+R15
+R9
+R10
+!i10b 1
+!s100 i@gfE27;B[cID6TM8b?k[3
+!s85 0
+!s101 -O0
+vpicorv32_regs
+IOo8e0<9[[bGd5FoRZ?Q4o0
+VzRanWF5Y`>ghlHfGT@MXk0
+R1
+R2
+R11
+R12
+L0 2174
+R5
+r1
+31
+R13
+R14
+R15
+R9
+R10
+!i10b 1
+!s100 kVBZbUZT1c?E;o>6hGXe[1
+!s85 0
+!s101 -O0
+vpicorv32_wb
+I0H5jf1c`jJX@J1m37Q^ED0
+V36KG9?DgnDf`<<nGDZCH`3
+R1
+R2
+R11
+R12
+L0 2815
+R5
+r1
+31
+R13
+R14
+R15
+R9
+R10
+!i10b 1
+!s100 HE4R[66NQKz0Via7mjg8N0
+!s85 0
+!s101 -O0
+vreal_uart_mmio
+I:e2[hYUMPgYhS0P>eXGPK0
+VR1VkM3zM;CmmL?kY<6Tz81
+R1
+R2
+8D:/DoAnTotNghiep/picorv32_ascon_gowin_final/picorv32_ascon_gowin_final/real_uart_mmio.v
+FD:/DoAnTotNghiep/picorv32_ascon_gowin_final/picorv32_ascon_gowin_final/real_uart_mmio.v
+L0 3
+R5
+r1
+31
+R9
+R10
+!i10b 1
+!s100 n6VkmQ=4=eTZS=nHMe6kR3
+!s85 0
+!s108 1782033169.933000
+!s107 D:/DoAnTotNghiep/picorv32_ascon_gowin_final/picorv32_ascon_gowin_final/real_uart_mmio.v|
+!s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+D:/DoAnTotNghiep/picorv32_ascon_gowin_final/picorv32_ascon_gowin_final|D:/DoAnTotNghiep/picorv32_ascon_gowin_final/picorv32_ascon_gowin_final/real_uart_mmio.v|
+!s101 -O0
+vsoc_ram
+IA:@;`UIMj0APlYBC3b7RP2
+VL3=RCQU2Eh?V2@2IFzVb?0
+R1
+R2
+8D:/DoAnTotNghiep/picorv32_ascon_gowin_final/picorv32_ascon_gowin_final/soc_ram.v
+FD:/DoAnTotNghiep/picorv32_ascon_gowin_final/picorv32_ascon_gowin_final/soc_ram.v
+L0 15
+R5
+r1
+31
+R9
+R10
+!i10b 1
+!s100 JD6:L3l72HPz7;l`76Mik2
+!s85 0
+!s108 1782033170.073000
+!s107 D:/DoAnTotNghiep/picorv32_ascon_gowin_final/picorv32_ascon_gowin_final/soc_ram.v|
+!s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+D:/DoAnTotNghiep/picorv32_ascon_gowin_final/picorv32_ascon_gowin_final|D:/DoAnTotNghiep/picorv32_ascon_gowin_final/picorv32_ascon_gowin_final/soc_ram.v|
+!s101 -O0
+vsoc_rom
+ITWe>L0GXX]BmmA8d=hhcl3
+V7Ph]c7=6gToQ<cTM5KKk:3
+R1
+R2
+8D:/DoAnTotNghiep/picorv32_ascon_gowin_final/picorv32_ascon_gowin_final/soc_rom.v
+FD:/DoAnTotNghiep/picorv32_ascon_gowin_final/picorv32_ascon_gowin_final/soc_rom.v
+L0 15
+R5
+r1
+31
+R9
+R10
+!i10b 1
+!s100 ]<;SB8>>FCcV_WkE52RKf1
+!s85 0
+!s108 1782033170.000000
+!s107 D:/DoAnTotNghiep/picorv32_ascon_gowin_final/picorv32_ascon_gowin_final/soc_rom.v|
+!s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+D:/DoAnTotNghiep/picorv32_ascon_gowin_final/picorv32_ascon_gowin_final|D:/DoAnTotNghiep/picorv32_ascon_gowin_final/picorv32_ascon_gowin_final/soc_rom.v|
+!s101 -O0
+vsoc_top
+IRn4X`N]`XBofJcBhL1ZEN1
+VBB0Mmh<=8H:EcGT3NHaQb2
+R1
+w1781256950
+8D:/DoAnTotNghiep/picorv32_ascon_gowin_final/picorv32_ascon_gowin_final/soc_top.v
+FD:/DoAnTotNghiep/picorv32_ascon_gowin_final/picorv32_ascon_gowin_final/soc_top.v
+L0 20
+R5
+r1
+31
+R9
+R10
+!i10b 1
+!s100 1zVTnFASdUeAKD9OfP0F<1
+!s85 0
+!s108 1782033170.279000
+!s107 D:/DoAnTotNghiep/picorv32_ascon_gowin_final/picorv32_ascon_gowin_final/soc_top.v|
+!s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+D:/DoAnTotNghiep/picorv32_ascon_gowin_final/picorv32_ascon_gowin_final|D:/DoAnTotNghiep/picorv32_ascon_gowin_final/picorv32_ascon_gowin_final/soc_top.v|
+!s101 -O0
+vsoc_top_de2
+!i10b 1
+!s100 dORk4A:NEzc=FT?kQo[Fb3
+I0nCJj<DOc]P@Yck6zAo<;2
+V`42a>9ioSg@j2Lb7HI6g[2
+R1
+w1781256921
+8D:/DoAnTotNghiep/picorv32_ascon_gowin_final/picorv32_ascon_gowin_final/tb_picorv32_ason_on_quartus_de2/soc_top_de2.v
+FD:/DoAnTotNghiep/picorv32_ascon_gowin_final/picorv32_ascon_gowin_final/tb_picorv32_ason_on_quartus_de2/soc_top_de2.v
+L0 21
+R5
+r1
+!s85 0
+31
+!s108 1782033170.364000
+!s107 D:/DoAnTotNghiep/picorv32_ascon_gowin_final/picorv32_ascon_gowin_final/tb_picorv32_ason_on_quartus_de2/soc_top_de2.v|
+!s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+D:/DoAnTotNghiep/picorv32_ascon_gowin_final/picorv32_ascon_gowin_final/tb_picorv32_ason_on_quartus_de2|D:/DoAnTotNghiep/picorv32_ascon_gowin_final/picorv32_ascon_gowin_final/tb_picorv32_ason_on_quartus_de2/soc_top_de2.v|
+!s101 -O0
+R9
+!s92 -vlog01compat -work work +incdir+D:/DoAnTotNghiep/picorv32_ascon_gowin_final/picorv32_ascon_gowin_final/tb_picorv32_ason_on_quartus_de2 -O0

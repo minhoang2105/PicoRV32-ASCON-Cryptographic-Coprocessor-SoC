@@ -1,0 +1,161 @@
+Flow report for picorv32_ascon_de2
+Thu Jun 11 16:15:18 2026
+Quartus II 64-Bit Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Web Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Flow Summary
+  3. Flow Settings
+  4. Flow Non-Default Global Settings
+  5. Flow Elapsed Time
+  6. Flow OS Summary
+  7. Flow Log
+  8. Flow Messages
+  9. Flow Suppressed Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 1991-2013 Altera Corporation
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, Altera MegaCore Function License 
+Agreement, or other applicable license agreement, including, 
+without limitation, that your use is for the sole purpose of 
+programming logic devices manufactured by Altera and sold by 
+Altera or its authorized distributors.  Please refer to the 
+applicable agreement for further details.
+
+
+
++--------------------------------------------------------------------------------------+
+; Flow Summary                                                                         ;
++------------------------------------+-------------------------------------------------+
+; Flow Status                        ; Successful - Thu Jun 11 16:15:18 2026           ;
+; Quartus II 64-Bit Version          ; 13.0.1 Build 232 06/12/2013 SP 1 SJ Web Edition ;
+; Revision Name                      ; picorv32_ascon_de2                              ;
+; Top-level Entity Name              ; soc_top_de2                                     ;
+; Family                             ; Cyclone II                                      ;
+; Device                             ; EP2C35F672C6                                    ;
+; Timing Models                      ; Final                                           ;
+; Total logic elements               ; 10,182 / 33,216 ( 31 % )                        ;
+;     Total combinational functions  ; 8,996 / 33,216 ( 27 % )                         ;
+;     Dedicated logic registers      ; 4,582 / 33,216 ( 14 % )                         ;
+; Total registers                    ; 4582                                            ;
+; Total pins                         ; 34 / 475 ( 7 % )                                ;
+; Total virtual pins                 ; 0                                               ;
+; Total memory bits                  ; 133,120 / 483,840 ( 28 % )                      ;
+; Embedded Multiplier 9-bit elements ; 0 / 70 ( 0 % )                                  ;
+; Total PLLs                         ; 0 / 4 ( 0 % )                                   ;
++------------------------------------+-------------------------------------------------+
+
+
++-----------------------------------------+
+; Flow Settings                           ;
++-------------------+---------------------+
+; Option            ; Setting             ;
++-------------------+---------------------+
+; Start date & time ; 06/11/2026 14:45:19 ;
+; Main task         ; Compilation         ;
+; Revision Name     ; picorv32_ascon_de2  ;
++-------------------+---------------------+
+
+
++---------------------------------------------------------------------------------------------------------------------------+
+; Flow Non-Default Global Settings                                                                                          ;
++--------------------------------------+--------------------------------+--------------------+-------------+----------------+
+; Assignment Name                      ; Value                          ; Default Value      ; Entity Name ; Section Id     ;
++--------------------------------------+--------------------------------+--------------------+-------------+----------------+
+; COMPILER_SIGNATURE_ID                ; 57651960948250.178116391924936 ; --                 ; --          ; --             ;
+; EDA_DESIGN_INSTANCE_NAME             ; u_dut                          ; --                 ; --          ; tb_soc_de2     ;
+; EDA_GENERATE_FUNCTIONAL_NETLIST      ; Off                            ; --                 ; --          ; eda_simulation ;
+; EDA_NATIVELINK_SIMULATION_TEST_BENCH ; tb_soc_de2                     ; --                 ; --          ; eda_simulation ;
+; EDA_OUTPUT_DATA_FORMAT               ; Verilog Hdl                    ; --                 ; --          ; eda_simulation ;
+; EDA_SIMULATION_TOOL                  ; ModelSim-Altera                ; <None>             ; --          ; --             ;
+; EDA_TEST_BENCH_ENABLE_STATUS         ; TEST_BENCH_MODE                ; --                 ; --          ; eda_simulation ;
+; EDA_TEST_BENCH_FILE                  ; tb_soc_de2.v                   ; --                 ; --          ; tb_soc_de2     ;
+; EDA_TEST_BENCH_MODULE_NAME           ; tb_soc_de2                     ; --                 ; --          ; tb_soc_de2     ;
+; EDA_TEST_BENCH_NAME                  ; tb_soc_de2                     ; --                 ; --          ; eda_simulation ;
+; EDA_TIME_SCALE                       ; 1 ns                           ; --                 ; --          ; eda_simulation ;
+; ENABLE_SIGNALTAP                     ; Off                            ; --                 ; --          ; --             ;
+; MESSAGE_DISABLE                      ; 10036                          ; --                 ; --          ; --             ;
+; MESSAGE_DISABLE                      ; 13410                          ; --                 ; --          ; --             ;
+; MESSAGE_DISABLE                      ; 21074                          ; --                 ; --          ; --             ;
+; MESSAGE_DISABLE                      ; 127007                         ; --                 ; --          ; --             ;
+; PARTITION_COLOR                      ; 16764057                       ; --                 ; soc_top_de2 ; Top            ;
+; PARTITION_FITTER_PRESERVATION_LEVEL  ; PLACEMENT_AND_ROUTING          ; --                 ; soc_top_de2 ; Top            ;
+; PARTITION_NETLIST_TYPE               ; SOURCE                         ; --                 ; soc_top_de2 ; Top            ;
+; SMART_RECOMPILE                      ; On                             ; Off                ; --          ; --             ;
+; TOP_LEVEL_ENTITY                     ; soc_top_de2                    ; picorv32_ascon_de2 ; --          ; --             ;
+; USE_SIGNALTAP_FILE                   ; OFF                            ; --                 ; --          ; --             ;
++--------------------------------------+--------------------------------+--------------------+-------------+----------------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------+
+; Flow Elapsed Time                                                                                                             ;
++---------------------------+--------------+-------------------------+---------------------+------------------------------------+
+; Module Name               ; Elapsed Time ; Average Processors Used ; Peak Virtual Memory ; Total CPU Time (on all processors) ;
++---------------------------+--------------+-------------------------+---------------------+------------------------------------+
+; Analysis & Synthesis      ; 00:01:13     ; 1.0                     ; 5462 MB             ; 00:01:12                           ;
+; Fitter                    ; 00:00:26     ; 1.0                     ; 5006 MB             ; 00:00:26                           ;
+; Assembler                 ; 00:00:02     ; 1.0                     ; 4606 MB             ; 00:00:02                           ;
+; TimeQuest Timing Analyzer ; 00:00:02     ; 1.0                     ; 4689 MB             ; 00:00:02                           ;
+; Fitter                    ; 00:00:27     ; 1.0                     ; 5010 MB             ; 00:00:27                           ;
+; Assembler                 ; 00:00:02     ; 1.0                     ; 4606 MB             ; 00:00:02                           ;
+; TimeQuest Timing Analyzer ; 00:00:02     ; 1.0                     ; 4676 MB             ; 00:00:02                           ;
+; EDA Netlist Writer        ; 00:00:04     ; 1.0                     ; 4640 MB             ; 00:00:03                           ;
+; Fitter                    ; 00:00:29     ; 1.0                     ; 5014 MB             ; 00:00:27                           ;
+; Assembler                 ; 00:00:02     ; 1.0                     ; 4606 MB             ; 00:00:02                           ;
+; TimeQuest Timing Analyzer ; 00:00:02     ; 1.0                     ; 4676 MB             ; 00:00:02                           ;
+; EDA Netlist Writer        ; 00:00:04     ; 1.0                     ; 4640 MB             ; 00:00:03                           ;
+; Total                     ; 00:02:55     ; --                      ; --                  ; 00:02:50                           ;
++---------------------------+--------------+-------------------------+---------------------+------------------------------------+
+
+
++----------------------------------------------------------------------------------------+
+; Flow OS Summary                                                                        ;
++---------------------------+------------------+-----------+------------+----------------+
+; Module Name               ; Machine Hostname ; OS Name   ; OS Version ; Processor type ;
++---------------------------+------------------+-----------+------------+----------------+
+; Analysis & Synthesis      ; minhoang         ; Windows 7 ; 6.2        ; x86_64         ;
+; Fitter                    ; minhoang         ; Windows 7 ; 6.2        ; x86_64         ;
+; Assembler                 ; minhoang         ; Windows 7 ; 6.2        ; x86_64         ;
+; TimeQuest Timing Analyzer ; minhoang         ; Windows 7 ; 6.2        ; x86_64         ;
+; Fitter                    ; minhoang         ; Windows 7 ; 6.2        ; x86_64         ;
+; Assembler                 ; minhoang         ; Windows 7 ; 6.2        ; x86_64         ;
+; TimeQuest Timing Analyzer ; minhoang         ; Windows 7 ; 6.2        ; x86_64         ;
+; EDA Netlist Writer        ; minhoang         ; Windows 7 ; 6.2        ; x86_64         ;
+; Fitter                    ; minhoang         ; Windows 7 ; 6.2        ; x86_64         ;
+; Assembler                 ; minhoang         ; Windows 7 ; 6.2        ; x86_64         ;
+; TimeQuest Timing Analyzer ; minhoang         ; Windows 7 ; 6.2        ; x86_64         ;
+; EDA Netlist Writer        ; minhoang         ; Windows 7 ; 6.2        ; x86_64         ;
++---------------------------+------------------+-----------+------------+----------------+
+
+
+------------
+; Flow Log ;
+------------
+quartus_map --read_settings_files=on --write_settings_files=off picorv32_ascon_de2 -c picorv32_ascon_de2
+quartus_fit --read_settings_files=off --write_settings_files=off picorv32_ascon_de2 -c picorv32_ascon_de2
+quartus_asm --read_settings_files=off --write_settings_files=off picorv32_ascon_de2 -c picorv32_ascon_de2
+quartus_sta picorv32_ascon_de2 -c picorv32_ascon_de2
+quartus_fit --read_settings_files=on --write_settings_files=off picorv32_ascon_de2 -c picorv32_ascon_de2
+quartus_asm --read_settings_files=off --write_settings_files=off picorv32_ascon_de2 -c picorv32_ascon_de2
+quartus_sta picorv32_ascon_de2 -c picorv32_ascon_de2
+quartus_eda --read_settings_files=off --write_settings_files=off picorv32_ascon_de2 -c picorv32_ascon_de2
+quartus_fit --read_settings_files=on --write_settings_files=off picorv32_ascon_de2 -c picorv32_ascon_de2
+quartus_asm --read_settings_files=off --write_settings_files=off picorv32_ascon_de2 -c picorv32_ascon_de2
+quartus_sta picorv32_ascon_de2 -c picorv32_ascon_de2
+quartus_eda --read_settings_files=off --write_settings_files=off picorv32_ascon_de2 -c picorv32_ascon_de2
+
+
+

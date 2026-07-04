@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PicoRV32 + ASCON — Hardware Verifier</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="noise"></div>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo-area">
+        <div class="logo-icon">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+            <rect x="2" y="2" width="12" height="12" rx="2" fill="#00f5ff" opacity="0.9"/>
+            <rect x="18" y="2" width="12" height="12" rx="2" fill="#a855f7" opacity="0.9"/>
+            <rect x="2" y="18" width="12" height="12" rx="2" fill="#a855f7" opacity="0.9"/>
+            <rect x="18" y="18" width="12" height="12" rx="2" fill="#00f5ff" opacity="0.9"/>
+            <line x1="14" y1="8" x2="18" y2="8" stroke="#fff" stroke-width="1.5"/>
+            <line x1="8" y1="14" x2="8" y2="18" stroke="#fff" stroke-width="1.5"/>
+            <line x1="24" y1="14" x2="24" y2="18" stroke="#fff" stroke-width="1.5"/>
+            <line x1="14" y1="24" x2="18" y2="24" stroke="#fff" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="header-title">PicoRV32 + ASCON</h1>
+
+        </div>
+      </div>
+      <div class="header-badges">
+        <span class="badge badge-blue">ASCON-128</span>
+        <span class="badge badge-purple">Max 8B</span>
+        <span class="badge badge-cyan">15 TCs</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- TABS -->
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="auto">&#9889; Auto-Compute Reference</button>
+      <button class="tab-btn" data-tab="paste">&#128203; Paste UART Log &amp; Verify</button>
+      <button class="tab-btn" data-tab="manual">&#128300; Manual Test Tool</button>
+    </div>
+
+    <!-- TAB: AUTO COMPUTE -->
+    <div class="tab-panel active" id="tab-auto">
+      <div class="panel-header">
+        <h2>Reference Values &mdash; Software ASCON (JS)</h2>
+        <p class="panel-desc">Tinh toan gia tri tham chieu bang ASCON thuan JavaScript. Dung de so sanh voi output tu board ACG525.</p>
+      </div>
+
+      <div class="params-card">
+        <h3>Cryptographic Parameters (fixed in firmware)</h3>
+        <div class="params-grid">
+          <div class="param-item">
+            <label>KEY (128-bit)</label>
+            <div class="hex-display mono">000102030405060708090A0B0C0D0E0F</div>
+          </div>
+          <div class="param-item">
+            <label>NONCE (128-bit)</label>
+            <div class="hex-display mono">101112131415161718191A1B1C1D1E1F</div>
+          </div>
+          <div class="param-item">
+            <label>AD (8-byte)</label>
+            <div class="hex-display mono">A0A1A2A3A4A5A6A7</div>
+          </div>
+          <div class="param-item">
+            <label>PT (8-byte — TC06)</label>
+            <div class="hex-display mono">3031323334353637</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="compute-btn-row">
+        <button class="btn-primary" id="btn-compute-all">
+          Compute All Reference Values
+        </button>
+      </div>
+
+      <div id="ref-results" class="ref-results hidden"></div>
+    </div>
+
+    <!-- TAB: PASTE & VERIFY -->
+    <div class="tab-panel" id="tab-paste">
+      <div class="panel-header">
+        <h2>Paste UART Log &amp; Verify</h2>
+        <p class="panel-desc">Paste toan bo serial log tu UART terminal vao day. He thong se phan tich va hien thi ket qua PASS/FAIL tung TC.</p>
+      </div>
+
+      <div class="paste-area">
+        <label class="paste-label">UART Serial Log Output</label>
+        <textarea id="uart-log" placeholder="Paste output tu terminal (PuTTY, Tera Term...) vao day..." rows="14"></textarea>
+        <div class="paste-actions">
+          <button class="btn-secondary" id="btn-load-sample">Load Sample Log</button>
+          <button class="btn-primary" id="btn-parse-log">Parse &amp; Verify</button>
+        </div>
+      </div>
+
+      <div id="parse-results" class="parse-results hidden"></div>
+    </div>
+
+    <!-- TAB: MANUAL TOOL -->
+    <div class="tab-panel" id="tab-manual">
+      <div class="panel-header">
+        <h2>Manual Test Tool</h2>
+        <p class="panel-desc">Nhap thu cong dau vao tuy y va tinh toan ket qua ASCON de verify tung gia tri cu the.</p>
+      </div>
+
+      <div class="manual-grid">
+        <div class="manual-card">
+          <h3>Operation Mode</h3>
+          <div class="mode-selector">
+            <label class="mode-opt">
+              <input type="radio" name="mode" value="hash256" checked />
+              <span class="mode-label">
+                <span class="mode-icon">H</span>
+                <span class="mode-name">ASCON-HASH256</span>
+              </span>
+            </label>
+            <label class="mode-opt">
+              <input type="radio" name="mode" value="xof128" />
+              <span class="mode-label">
+                <span class="mode-icon">X</span>
+                <span class="mode-name">ASCON-XOF128</span>
+              </span>
+            </label>
+            <label class="mode-opt">
+              <input type="radio" name="mode" value="encrypt" />
+              <span class="mode-label">
+                <span class="mode-icon">E</span>
+                <span class="mode-name">AEAD Encrypt</span>
+              </span>
+            </label>
+            <label class="mode-opt">
+              <input type="radio" name="mode" value="decrypt" />
+              <span class="mode-label">
+                <span class="mode-icon">D</span>
+                <span class="mode-name">AEAD Decrypt</span>
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <div class="manual-card">
+          <h3>Inputs <span class="hint">(hex bytes: "61 62 63" or "616263")</span></h3>
+
+          <div class="input-fields" id="fields-hash256">
+            <div class="field-row">
+              <label>Message (max 8 bytes)</label>
+              <input type="text" class="hex-input" id="in-msg-hash" placeholder="61 62 63 64 65 66 67 68" value="61 62 63 64 65 66 67 68"/>
+            </div>
+          </div>
+
+          <div class="input-fields hidden" id="fields-xof128">
+            <div class="field-row">
+              <label>Message (max 8 bytes)</label>
+              <input type="text" class="hex-input" id="in-msg-xof" placeholder="61 62 63" value="61 62 63"/>
+            </div>
+            <div class="field-row">
+              <label>Output Length (bytes, 1-8)</label>
+              <input type="number" class="hex-input" id="in-xof-len" value="8" min="1" max="8" style="width:80px"/>
+            </div>
+          </div>
+
+          <div class="input-fields hidden" id="fields-enc">
+            <div class="field-row">
+              <label>Key (16 bytes)</label>
+              <input type="text" class="hex-input" id="in-key-enc" value="00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F"/>
+            </div>
+            <div class="field-row">
+              <label>Nonce (16 bytes)</label>
+              <input type="text" class="hex-input" id="in-nonce-enc" value="10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F"/>
+            </div>
+            <div class="field-row">
+              <label>Associated Data (max 8 bytes)</label>
+              <input type="text" class="hex-input" id="in-ad-enc" value="A0 A1 A2 A3 A4 A5 A6 A7"/>
+            </div>
+            <div class="field-row">
+              <label>Plaintext (max 8 bytes)</label>
+              <input type="text" class="hex-input" id="in-pt-enc" value="30 31 32 33 34 35 36 37"/>
+            </div>
+          </div>
+
+          <div class="input-fields hidden" id="fields-dec">
+            <div class="field-row">
+              <label>Key (16 bytes)</label>
+              <input type="text" class="hex-input" id="in-key-dec" value="00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F"/>
+            </div>
+            <div class="field-row">
+              <label>Nonce (16 bytes)</label>
+              <input type="text" class="hex-input" id="in-nonce-dec" value="10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F"/>
+            </div>
+            <div class="field-row">
+              <label>Associated Data (max 8 bytes)</label>
+              <input type="text" class="hex-input" id="in-ad-dec" value="A0 A1 A2 A3 A4 A5 A6 A7"/>
+            </div>
+            <div class="field-row">
+              <label>Ciphertext (max 8 bytes)</label>
+              <input type="text" class="hex-input" id="in-ct-dec" placeholder="paste CT from encrypt..."/>
+            </div>
+            <div class="field-row">
+              <label>Tag (16 bytes)</label>
+              <input type="text" class="hex-input" id="in-tag-dec" placeholder="paste TAG from encrypt..."/>
+            </div>
+          </div>
+
+          <button class="btn-primary" id="btn-compute-manual" style="margin-top:16px">Compute</button>
+        </div>
+
+        <div class="manual-card" id="manual-output">
+          <h3>Output</h3>
+          <div id="manual-result" class="manual-result-placeholder">
+            <p style="color:#666;text-align:center;margin-top:40px">Ket qua se hien thi o day sau khi nhan Compute</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="ascon.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
